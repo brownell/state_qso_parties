@@ -4,60 +4,60 @@ Total Number of Logs Received: 413
 Number of Logs Rejected: 0
 
 *** Sources of Logs ***
-US Non-Texas: 256
-Canada: 2
-Texas Fixed Logs: 107
-Texax Mobile Logs: 18
-Outside North America: 10
+US Non-Texas: 8
+Canada: 0
+Texas Fixed Logs: 1
+Texax Mobile Logs: 0
+Outside North America: 2
 Unclassified Logs: 0
 
 *** QSOS ***
 Total Number of QSOs: 52779
-Number of Scored QSOs: 49708
-Number of Unique QSOs: 18998
+Number of Scored QSOs: 47608
+Number of Unique QSOs: 19000
 
 *** QSOs by Mode ***
-QSO Count for Mode: 49717
-QSOs by Mode: {'PH': 18021, 'CW': 31432, 'RY': 39, 'DG': 225, 'FM': 0}
+QSO Count for Mode: 47617
+QSOs by Mode: {'PH': 17694, 'CW': 29660, 'RY': 39, 'DG': 224, 'FM': 0}
 
 *** QSOs by Band ***
-QSO Count for Band: 49717
-QSOs by Band: {'160': 2, '80': 565, '40': 15001, '20': 30564, '15': 3476, '10': 65, '6': 0, '2': 44}
+QSO Count for Band: 47617
+QSOs by Band: {'160': 2, '80': 563, '40': 14595, '20': 29367, '15': 2984, '10': 63, '6': 0, '2': 43}
 
 *** QSOs by Hour ***
-QSO Count for hour: 49708
-QSOs by Hour: [4263, 3794, 2817, 2540, 2783, 2493, 3422, 2448, 2758, 3192, 2615, 2690, 3304, 2599, 1872, 1704, 2019, 2395]
+QSO Count for hour: 47608
+QSOs by Hour: [4003, 3619, 2662, 2402, 2645, 2401, 3287, 2365, 2656, 3091, 2544, 2627, 3162, 2484, 1778, 1631, 1946, 2305]
 
 *** QSO Counts From TX to Destination ***
 Number of QSOs With a Receiver: 105140
-Number With Texas: 47580
-Number With US Non Texas: 51858
-Number With Canada: 2110
-Number With Non North America: 3592
+Number With Texas: 47588
+Number With US Non Texas: 51730
+Number With Canada: 2154
+Number With Non North America: 4069
 
 *** QSO Issues ***
-Numbre of Duplicate QSOs: 971
-Number of NILs: 3438
-Number of Busteds: 134
-Number Invalidated for Other Reasons: 305
+Numbre of Duplicate QSOs: 959
+Number of NILs: 7846
+Number of Busteds: 130
+Number Invalidated for Other Reasons: 212
 Number of Exchanges With Multiple Counties: 28
-Number of Bad Exchanges: 49
+Number of Bad Exchanges: 50
 
 *** Sums to Check the Previous Values ***
-Number of Uncategorized Logs: 96
-Number of QSOs Invalidated: 4871
-Number of Non-TX States Worked: 49
+Number of Uncategorized Logs: 3
+Number of QSOs Invalidated: 9170
+Number of Non-TX States Worked: 47
 Number of Provinces Worked: 13
-Number of Non North America Worked: 83
+Number of Non North America Worked: 73
 Number of Counties Activated - Non-Mobile: 0
 Number of Counties Activated - Mobile: 0
 
 *** Areas Activated and Worked ***
-Invalid Exchanges: {'HUMP', 'MCLN', 'COO', 'GRSL', 'CLAL', 'CASS/MORR', 'DELT/F', 'JHOG/ZAPA/WEBB', 'TITU/MORR', 'LAMA/FANN', 'RRIV/LAMA', 'PEND', 'COOK/DENT', 'FRA/CEG', 'TITU/M', 'MASWA', 'KITWA', 'PIE', 'SON', 'MONT/W', 'X', 'USA', 'KP4', 'THU', 'BOO/WEB/GRE', 'CX', 'DELT/FANN/HUNT', 'RT66', 'BRAZ', 'DENT/COOK', 'DENT/C', 'CLARWA', 'WS', 'RE', 'PPIN/STEP', 'HILNH', 'DELT/HOPK', 'HOPK/F', 'JHOG/ZAPA', 'ROC', 'YS', 'BELT', 'KC', 'VE', 'PAC', 'RAND/POTT/CARS', 'C', 'WILY/CMRN/HIDA', 'VE4'}
-Number Mobile Activations by County: {'MARI': 48, 'PPIN': 442, 'STEP': 463, 'EAST': 86, 'HRSN': 110, 'CHER': 100, 'DENT': 675, 'COOK': 301, 'CALL': 44, 'PANO': 94, 'RUSK': 80, 'DELT': 731, 'FANN': 360, 'HUNT': 410, 'HOPK': 715, 'RBSN': 118, 'MADI': 140, 'LEON': 140, 'FRAN': 353, 'WEBB': 128, 'JHOG': 104, 'ZAPA': 100, 'UPSH': 250, 'WOOD': 244, 'MONT': 156, 'ECTO': 122, 'CLAY': 132, 'WINK': 124, 'ARCH': 86, 'WICH': 194, 'HDMN': 124, 'CAMP': 154, 'CHIL': 88, 'WALK': 90, 'MIDL': 76, 'LAMA': 207, 'BOWI': 297, 'CASS': 372, 'DAWS': 82, 'LEE': 85, 'FAYE': 10, 'MART': 100, 'RAIN': 114, 'TRIN': 72, 'LAVA': 42, 'TITU': 257, 'RRIV': 145, 'MORR': 245, 'BZOS': 130, 'GREG': 84, 'SMIT': 102, 'VZAN': 98, 'COKE': 70, 'KAUF': 110, 'WILY': 84, 'STER': 90, 'ROCK': 142, 'GLAS': 106, 'DALS': 146, 'COLN': 130, 'NACO': 216, 'BROO': 76, 'TARR': 54, 'WISE': 244, 'ANDR': 66, 'WILB': 128, 'WARD': 92, 'PECO': 80, 'CRAN': 68, 'CROC': 70, 'HALL': 130, 'COLW': 84, 'UPTO': 88, 'DONL': 128, 'ARMS': 124, 'MGMY': 40, 'RAND': 154, 'CARS': 152, 'POTT': 156, 'REAG': 94, 'SJAC': 66, 'BORD': 84, 'FISH': 66, 'CMRN': 74, 'HIDA': 80, 'DUVA': 74, 'JWEL': 64, 'LIVO': 86, 'MMUL': 84, 'VICT': 52, 'JKSN': 24, 'HOUS': 70, 'LIBE': 28, 'PARK': 62, 'SHAC': 64, 'BEE': 76, 'GOLI': 76, 'SCUR': 48, 'RUNN': 64, 'WALL': 80, 'GRIM': 82, 'JONE': 50, 'REFU': 32, 'NUEC': 26, 'SPAT': 38, 'BROW': 40, 'KLEB': 62, 'KENY': 62, 'TAYL': 38, 'DEWI': 36, 'FREE': 14, 'BZIA': 12, 'WMSN': 4, 'LLAN': 4}
-Number Mobiles Worked By County: {'AD4EB': {'DONL', 'ARMS', 'RAIN', 'DELT', 'SMIT', 'WILB', 'VZAN', 'CHIL', 'MARI', 'TITU', 'CLAY', 'WOOD', 'UPSH', 'PARK', 'COLW', 'HOPK', 'HUNT', 'KAUF', 'FANN', 'HRSN', 'GREG', 'MONT', 'HALL', 'COLN', 'PANO', 'DENT', 'RAND', 'MORR', 'CAMP', 'ROCK', 'ARCH', 'WICH', 'CARS', 'HDMN', 'CASS', 'RUSK', 'WISE', 'FRAN', 'POTT', 'DALS', 'LAMA', 'TARR'}, 'K5T': {'STEP', 'PPIN', 'DENT'}, 'N5NA': {'TAYL', 'STER', 'PECO', 'MIDL', 'WINK', 'MART', 'EAST', 'ECTO', 'CALL', 'SHAC', 'CROC', 'ANDR', 'DAWS', 'FISH', 'UPTO', 'BROW', 'CRAN', 'JONE', 'GLAS', 'REAG', 'COKE', 'BORD', 'SCUR', 'STEP', 'RUNN', 'WARD'}, 'N5NU': {'NACO', 'HOUS', 'WALK', 'MGMY', 'RUSK', 'LIBE', 'TRIN', 'SJAC', 'CHER'}, 'N5T': {'COOK', 'DENT'}, 'K5CM': {'HOPK', 'DELT', 'HUNT', 'UPSH', 'FANN', 'CASS', 'RRIV', 'FRAN', 'BOWI', 'TITU', 'WOOD', 'MORR', 'CAMP', 'LAMA'}, 'K5K': {'DELT', 'HOPK', 'DENT'}, 'K5EC': {'RBSN', 'MADI', 'BZOS', 'LEON', 'WALL', 'GRIM', 'FREE'}, 'KT3X': {'LEE', 'JHOG', 'REFU', 'KENY', 'LAVA', 'MMUL', 'JWEL', 'WEBB', 'DUVA', 'ZAPA', 'JKSN', 'SPAT', 'CMRN', 'WILY', 'VICT', 'GOLI', 'BROO', 'HIDA', 'LIVO', 'FAYE', 'DEWI', 'NUEC', 'KLEB', 'BEE'}, 'N5KW': {'HOPK', 'DELT', 'HUNT', 'UPSH', 'CASS', 'FANN', 'RRIV', 'FRAN', 'BOWI', 'TITU', 'WOOD', 'MORR', 'CAMP', 'LAMA'}, 'KE5OBS': {'DELT', 'HOPK'}, 'KC4EEL': {'DELT', 'HOPK'}, 'K5B': {'COOK', 'DENT'}, 'KR1BBT': {'LEE'}, 'KE5ZPP': {'BZIA'}, 'KJ5GCH': {'TARR'}, 'N5TTT': {'LLAN', 'WMSN'}}
+Invalid Exchanges: {'TITU/MORR', 'DELT/FANN/HUNT', 'CX', 'SON', 'DENT/COOK', 'COOK/DENT', 'FRA/CEG', 'CLAL', 'RT66', 'PAC', 'JHOG/ZAPA/WEBB', 'PPIN/STEP', 'MONT/W', 'DEN', 'LAMA/FANN', 'LOBE', 'C', 'JHOG/ZAPA', 'HOPK/F', 'RAND/POTT/CARS', 'VE4', 'WILY/CMRN/HIDA', 'KITWA', 'PIE', 'DELT/F', 'HUMP', 'COO', 'CASS/MORR', 'BOO/WEB/GRE', 'BELT', 'MCLN', 'YS', 'BRAZ', 'RE', 'DENT/C', 'MASWA', 'TITU/M', 'VE', 'THU', 'ROC', 'RRIV/LAMA', 'CLARWA', 'USA', 'X', 'KC', 'PEND', 'WS', 'DELT/HOPK', 'GRSL', 'HILNH'}
+Number Mobile Activations by County: {}
+Number Mobiles Worked By County: {}
 Counties Activated: set()
-List Counties Worked by Any Station: {'RBSN', 'TAYL', 'STER', 'RAIN', 'DELT', 'LUBB', 'LIPS', 'WINK', 'LIBE', 'WOOD', 'BRIS', 'CULB', 'COLW', 'BAIL', 'ANGE', 'KNOX', 'MMUL', 'ANDR', 'MILA', 'JWEL', 'WEBB', 'BREW', 'BOSQ', 'JDAV', 'SPAT', 'BAST', 'MOTL', 'BZOS', 'COLN', 'BROO', 'EPAS', 'MORR', 'ORAN', 'KING', 'COMA', 'COML', 'LIVO', 'REAG', 'HOUS', 'TERY', 'LAMP', 'BZIA', 'MOOR', 'DEWI', 'WISE', 'STEP', 'NUEC', 'ARAN', 'CALH', 'RUNN', 'WARD', 'ANDE', 'LEE', 'WILB', 'CHIL', 'VZAN', 'MEDI', 'THRO', 'BAYL', 'EAST', 'WASH', 'CHER', 'JHOG', 'SJAC', 'REFU', 'BLAN', 'KENY', 'REAL', 'CALL', 'FBEN', 'LAVA', 'JEFF', 'NAVA', 'CALD', 'HRSN', 'HILL', 'MASO', 'TGRE', 'PARM', 'ZAPA', 'MLEN', 'CMRN', 'BURL', 'LSAL', 'BURN', 'HASK', 'POLK', 'UPTO', 'DENT', 'VICT', 'GOLI', 'HAMI', 'SSAB', 'CRAN', 'RAND', 'ROCK', 'WICH', 'GLAS', 'HDMN', 'LEON', 'HART', 'RRIV', 'POTT', 'TRAV', 'BEE', 'LAMA', 'HOOD', 'SHMN', 'HEMP', 'HEND', 'CORY', 'JOHN', 'GALV', 'GONZ', 'KINN', 'SMIT', 'WALL', 'MART', 'UPSH', 'COOK', 'DALM', 'CHAM', 'AUST', 'SOME', 'ECTO', 'KAUF', 'FANN', 'HRDN', 'ZAVA', 'FREE', 'GILL', 'PPIN', 'GREG', 'BEXA', 'WHAR', 'KERR', 'MADI', 'WILY', 'ATAS', 'FISH', 'PANO', 'YOUN', 'HIDA', 'HARR', 'BOWI', 'GRIM', 'CAMP', 'WLSN', 'MITC', 'WALK', 'HAYS', 'BORD', 'WMSN', 'RUSK', 'SCUR', 'OCHI', 'BAND', 'WHEE', 'TRIN', 'DALS', 'PARK', 'LLAN', 'MGMY', 'TARR', 'DONL', 'ARMS', 'ROBE', 'PECO', 'SABI', 'MARI', 'MIDL', 'TITU', 'CLAY', 'LAMB', 'JACK', 'HOPK', 'BELL', 'SHAC', 'CROC', 'HUNT', 'GRSN', 'HOWA', 'FOAR', 'DUVA', 'DAWS', 'JKSN', 'KARN', 'NACO', 'GRAY', 'HALL', 'HANS', 'ELLI', 'BROW', 'STAR', 'HOCK', 'JONE', 'ARCH', 'GUAD', 'UVAL', 'SAUG', 'CARS', 'FAYE', 'MILL', 'COKE', 'CASS', 'FRAN', 'KLEB', 'MONT', 'COLO', 'SWIS'}
-List of Non-TX States Worked: {'ND', 'MD', 'AK', 'FL', 'SD', 'MO', 'UT', 'IL', 'WA', 'OR', 'KY', 'NC', 'SC', 'MN', 'TN', 'AR', 'MA', 'NM', 'LA', 'WY', 'CO', 'NJ', 'KS', 'RI', 'MS', 'HI', 'NE', 'AL', 'ME', 'PA', 'VA', 'NY', 'NV', 'GA', 'DE', 'CA', 'WV', 'IA', 'AZ', 'OH', 'IN', 'WI', 'NH', 'MI', 'ID', 'CT', 'MT', 'VT', 'OK'}
-List of Provinces Worked: {'VE9', 'NL', 'NX5M', 'AB', 'BC', 'NS', 'SK', 'QC', 'PE', 'ON', 'MB', 'NB', 'VE4'}
-List of Non North America Worked: {'Iceland', 'Israel', 'Uruguay', 'Estonia', 'Moldova', 'Anguilla', 'Georgia', 'Australia', 'Bahamas', 'Canary Islands', 'Sweden', 'Trinidad & Tobago', 'Argentina', 'Wales', 'Asiatic Russia', 'Japan', 'St. Lucia', 'Dominican Republic', 'Italy', 'Poland', 'Barbados', 'Bulgaria', 'Mexico', 'Sardinia', 'Chile', 'Denmark', 'European Turkey', 'Kenya', 'Qatar', 'Colombia', 'Scotland', 'Netherlands', 'Oman', 'Crete', 'Switzerland', 'Aland Islands', 'Brazil', 'Ceuta & Melilla', 'Romania', 'Spain', 'Serbia', 'Kaliningrad', 'St. Helena', 'England', 'Honduras', 'Ukraine', 'Martinique', 'Saudi Arabia', 'Panama', 'Asiatic Turkey', 'Portugal', 'Slovenia', 'Austria', 'European Russia', 'Hungary', 'Cuba', 'Norway', 'Guantanamo Bay', 'Latvia', 'Belarus', 'Philippines', 'American Samoa', 'Finland', 'Luxembourg', 'Ecuador', 'India', 'Greece', 'US Virgin Islands', 'Czech Republic', 'South Africa', 'Ireland', 'Fed. Rep. of Germany', 'Costa Rica', 'Belgium', 'Slovak Republic', 'France', 'Lithuania', 'Croatia', 'Norfolk Island', 'Peru', 'Seychelles', 'Puerto Rico', 'Guam'}
+List Counties Worked by Any Station: {'DUVA', 'HILL', 'BROO', 'RUSK', 'VICT', 'KERR', 'SOME', 'HAMI', 'HAYS', 'BAYL', 'LLAN', 'KAUF', 'MGMY', 'ANGE', 'SWIS', 'NAVA', 'FOAR', 'COLN', 'WALK', 'FREE', 'REAL', 'LEE', 'PARM', 'LAMB', 'TAYL', 'HIDA', 'HART', 'LIBE', 'BAST', 'BZOS', 'SHMN', 'ROBE', 'DONL', 'WHAR', 'COMA', 'WISE', 'GUAD', 'COLW', 'COML', 'KINN', 'BURN', 'SJAC', 'FBEN', 'MITC', 'JHOG', 'BROW', 'HALL', 'GALV', 'HOWA', 'KING', 'WOOD', 'JOHN', 'PARK', 'EAST', 'LAVA', 'BRIS', 'DALS', 'BOSQ', 'TRAV', 'YOUN', 'FANN', 'GOLI', 'HOCK', 'UPTO', 'WMSN', 'DAWS', 'CALH', 'ORAN', 'NUEC', 'AUST', 'BURL', 'LIPS', 'MASO', 'MART', 'ZAPA', 'GILL', 'HUNT', 'DENT', 'KARN', 'MMUL', 'WARD', 'JEFF', 'WALL', 'KNOX', 'SCUR', 'COLO', 'WEBB', 'LSAL', 'GRIM', 'WHEE', 'CROC', 'SAUG', 'MILA', 'CALD', 'ANDE', 'CULB', 'KENY', 'CHIL', 'BELL', 'HRDN', 'BEXA', 'STEP', 'MADI', 'PANO', 'JACK', 'REAG', 'LUBB', 'HOOD', 'WILB', 'REFU', 'ATAS', 'GONZ', 'GRAY', 'MOOR', 'LEON', 'MILL', 'BREW', 'HDMN', 'RAIN', 'ZAVA', 'MEDI', 'DELT', 'STAR', 'HARR', 'ECTO', 'TITU', 'FISH', 'GLAS', 'WASH', 'ROCK', 'MLEN', 'HOUS', 'MONT', 'ARAN', 'CHER', 'HRSN', 'UPSH', 'EPAS', 'FAYE', 'DALM', 'MARI', 'LAMP', 'CARS', 'HANS', 'WICH', 'PECO', 'TGRE', 'BEE', 'CASS', 'KLEB', 'HEMP', 'CAMP', 'VZAN', 'LAMA', 'CRAN', 'RRIV', 'CMRN', 'JKSN', 'CORY', 'UVAL', 'SSAB', 'TERY', 'PPIN', 'RAND', 'BAIL', 'BZIA', 'COKE', 'TRIN', 'THRO', 'SABI', 'ARMS', 'ELLI', 'ARCH', 'MOTL', 'SHAC', 'CHAM', 'FRAN', 'TARR', 'HOPK', 'BAND', 'COOK', 'WILY', 'ANDR', 'SMIT', 'OCHI', 'POLK', 'MIDL', 'CLAY', 'HEND', 'BORD', 'WINK', 'DEWI', 'POTT', 'WLSN', 'HASK', 'JWEL', 'JDAV', 'NACO', 'GRSN', 'STER', 'GREG', 'RUNN', 'SPAT', 'JONE', 'LIVO', 'CALL', 'BOWI', 'MORR', 'BLAN', 'RBSN'}
+List of Non-TX States Worked: {'WI', 'OK', 'MT', 'VA', 'CT', 'NE', 'MO', 'SD', 'MS', 'WV', 'MN', 'IL', 'AL', 'MA', 'TN', 'NV', 'ID', 'NM', 'AR', 'WA', 'AZ', 'NC', 'MD', 'NH', 'PA', 'WY', 'IN', 'KS', 'KY', 'ME', 'RI', 'CO', 'MI', 'IA', 'VT', 'UT', 'SC', 'CA', 'DE', 'AK', 'FL', 'GA', 'OR', 'NY', 'ND', 'OH', 'NJ'}
+List of Provinces Worked: {'NX5M', 'ON', 'MB', 'QC', 'SK', 'NL', 'VE4', 'VE9', 'BC', 'PE', 'NS', 'NB', 'AB'}
+List of Non North America Worked: {'Dominican Republic', 'Slovak Republic', 'Finland', 'Panama', 'South Africa', 'Australia', 'Peru', 'Aland Islands', 'Oman', 'Hungary', 'Chile', 'St. Lucia', 'Ceuta & Melilla', 'Greece', 'Sweden', 'Wales', 'US Virgin Islands', 'Brazil', 'Italy', 'Puerto Rico', 'Scotland', 'Martinique', 'Fed. Rep. of Germany', 'Poland', 'Asiatic Turkey', 'Serbia', 'Kaliningrad', 'St. Helena', 'England', 'Georgia', 'Honduras', 'Barbados', 'Kenya', 'Bulgaria', 'Belarus', 'Cuba', 'Austria', 'Ukraine', 'Japan', 'Iceland', 'Asiatic Russia', 'Slovenia', 'Switzerland', 'Ireland', 'Saudi Arabia', 'Latvia', 'Crete', 'Spain', 'Sardinia', 'Croatia', 'European Russia', 'Philippines', 'Moldova', 'Norway', 'Bahamas', 'Belgium', 'Ecuador', 'Anguilla', 'France', 'Lithuania', 'Guam', 'Romania', 'American Samoa', 'Costa Rica', 'Mexico', 'India', 'Estonia', 'Colombia', 'Denmark', 'Israel', 'Norfolk Island', 'Canary Islands', 'Argentina'}

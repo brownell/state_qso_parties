@@ -94,23 +94,29 @@ def read_prepare(s):
         s.code_to_dxcc[result['dxcc_code']] = result['dxcc_entity']
         result['cab'] = cab
         result['callsign'] = cab.callsign.upper().split('/')[0]
-        update_qso_index_dict(s, result, cab)
+        process_result_qsos(s, result, cab)
         # result['header_attribs'] = vars(cab)
         s.results.append(result)
-   
-def update_qso_index_dict(s, result, cab):
-    """
-    Update the qso_index_dict for quick lookup of QSOs by 
-    received call (dx_call in the cabrillo object) plus mode plus band
-    This function is called after reading and preparing each log file.
-    """
-    # 14037 CW 2026-09-19 1929 AA0AW 599 MN AD4EB 599 MARI
+
+def update_qso_index_dict(s, result, qso):
+    # Add VALID QSO to qso_index_dict for quick lookup of QSOs by received call (dx_call in the cabrillo object) plus mode plus band
+
+    result['valid_qsos'] += 1
+    # capture the stats about the receiver of this contact
+    # record_recipient_location also fixes the exchanges for qsos where the reciever is a foreign entity to be "DX" + the DXCC codes.
+    record_recipient_location(s, qso, result)
+    k = generate_index_key(s, qso, result['callsign'], False) # FALSE = key from de POV
+    s.qso_index_dict[k].append(qso)
+
+def process_result_qsos(s, result, cab):
+    
     uncategorized = True
 
     # print(f"BEGIN index_dict: qso_count: {qso_count} total: {result['total_qsos']} valid: {result['valid_qsos']} call: {result['callsign']}")
     for num_qso, qso in enumerate(cab.qso):
         if uncategorized and num_qso < 5:
             # we will decrement this counter IFF we cannot categorize the log
+            # categorize_log also fixes the exchanges for qsos where the sender or reciever is a foreign entity to be "DX" + the DXCC codes.
             if not categorize_log(s, result, qso):
                 s.stats['uncategorized_logs'] += 1
             else:
@@ -166,13 +172,8 @@ def update_qso_index_dict(s, result, cab):
         if not got_location:
             # this is an invalid QSO, so we will not score it
             continue
-        
-        # This is now a VALID QSO
-        result['valid_qsos'] += 1
-        # capture the stats about the receiver of this contact
-        record_recipient_location(s, qso, result)
-        k = generate_index_key(s, qso, result['callsign'], False) # FALSE = key from de POV
-        s.qso_index_dict[k].append(qso)
+
+        update_qso_index_dict(s, result, qso)
 
 def process_hq_keys(s, cab):
     try:

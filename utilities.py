@@ -19,14 +19,14 @@ my_lookup_lib = LookupLib(lookuptype='countryfile', filename='./reference_data/c
 my_callinfo = Callinfo(my_lookup_lib)
 
 def exch_to_dxcc(s, exch):
-    if exch in (s.exch_to_dxcc):
-        return s.exch_to_dxcc(exch)
+    if exch in list(s.exch_to_dxcc.keys()):
+        return s.exch_to_dxcc[exch]
     else:
         return None, None
 
 def code_to_dxcc(s, code):
-    if code in (s.code_to_dxcc):
-        return s.code_to_dxcc(code)
+    if code in list(s.code_to_dxcc.keys()):
+        return s.code_to_dxcc[code]
     else:
         return None
 

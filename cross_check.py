@@ -122,6 +122,9 @@ def check_it(s, result, dx_result, qso):
         
     '''There was not a full or near match in the qsos of the
         receiver, so this is a NIL'''
+    if result['callsign'] == "OM2VT" or dx_result['callsign'] == "OM2VT":
+        print(f"OM2VT:NIL???: {result['callsign']} {dx_result['callsign']} {qso.de_call} {qso.dx_call} {qso.date} {qso.freq} {qso.mo} {qso.de_exch[1]} {qso.dx_exch[1]}")
+        print('break')
     qso_nil(s, qso, result)
     return False
 

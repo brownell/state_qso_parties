@@ -85,8 +85,8 @@ class SHARED:
         self.all_callsigns = {}  # To track the indices of all callsigns that submitted logs for 
         self.mobile_callsigns = set() # Track callsigns that have location "mobile"
         self.qso_index_dict = defaultdict(list)
-        self.exch_to_dxcc = {}
-        self.code_to_dxcc = {}
+        self.exch_to_dxcc = {} # key in original exchange, value is a tuple of (dxcc_code, dxcc_entity)
+        self.code_to_dxcc = {} # key is dxcc_code as integer, value is dxcc_entity
         self.contest_clubs = {
             "Austin QRP Club": 0, "Baytown Area ARC": 0, "Central Texas DX and Contest Club": 0, "Dallas ARC": 0,
             "DCT ARC": 0, 
@@ -177,7 +177,7 @@ class SHARED:
             'year': CONTEST_YEAR,
             'exchange': '',     # from first QSO in this operator's log
             'dxcc_code': 0, # code is 0 if not a DX station, else DXCC code
-            'dxcc_entity': '', # if same as callsign if not DX 
+            'dxcc_entity': '', # if same as callsign - not DX 
             'final_score': 0,
             'category_rank': 0,
             'location': '',

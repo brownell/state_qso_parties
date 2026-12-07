@@ -16,51 +16,51 @@ from config.config import (
     CONTEST_YEAR, BATCH_INPUT_DIR, HQ_FIELDS, SCRIPT_DIR, 
 )
 
-def fix_exchange(s, exchange, callsign, code = 0, entity=""):
+def fix_exchange(s, exchange, callsign, code, entity):
     """
     Fix the exchange to be "DX" + the DXCC code (integer) if the exchange is a foreign exchange.
     This function is called after reading and preparing each log file.
     It checks the exchange to determine if it is a foreign exchange, and if so, it modifies the exchange to be "DX" + the DXCC code.
-    Returns True if was a foreign exchange, False if not.
     """
     if entity == "":
         code, entity = get_dxcc(s, 'DX', callsign)
-    if entity != callsign and exchange.isalpha():
+    if int(code) > 0 and entity != callsign and exchange.isalpha():
         # store the results of this get_dxcc call for later use in scoring and reporting
-        s.code_to_dxcc[code] = entity
-        exchange = 'DX' + str(code)
+        if int(code) not in list(s.code_to_dxcc.keys()):
+            s.code_to_dxcc[int(code)] = entity
+        if exchange not in list(s.exch_to_dxcc.keys()):
+            s.exch_to_dxcc[exchange] = (code, entity)
+    exchange = 'DX' + str(code)
     return code, entity
 
 def categorize_log(s, result, qso):
     """
-    Categorize the log based on the exchanges in the QSOs.
+    Categorize the log based on the exchanges in the first QSOs.
     This function is called after reading and preparing each log file.
     It checks the exchanges in the QSOs to determine if the log is from a TX county, state, province, or DX station.
     It also updates the stats counters for the number of logs in each category.
+    And it modifies the exchanges for qsos where the sender or reciever is a foreign entity to be "DX" + the DXCC codes.
     """
-    # categorize the logs as to where they come from
-    # we can't just compare the exchanges to the lists of counties, states, and provinces because
-    # some of the foreigh exchanges may have the same string as these. So first we need to check
-    # the sender and receiver exchanges, and capture the DXCC information for them if 
-    # the are foreign. We also modify the exchanges to be "DX" + the DXCC code 
-    #  so that we can use them in scoring and reporting.
-    
-    # categorize the logs as to where they come from
-    # we can't just compare the exchanges to the lists of counties, states, and provinces because
-    # some of the foreigh exchanges may have the same string as these. So first we need to check
-    # the sender and receiver exchanges, and capture the DXCC information for them if 
-    # the are foreign. We also modify the exchanges to be "DX" + the DXCC code 
-    #  so that we can use them in scoring and reporting.
+  
     cab = result['cab']
 
     # first look at the sender, since we have the result and cab object
     # if de_exch CAN be a country, fix the exchange to be "DX" + dxcc entity code (integer)
-    code, entity = fix_exchange(s, qso.de_exch[1], qso.de_call, result['dxcc_entity'])
-    if code > 0:
-        s.stats['dx_logs'] += 1
+    if qso.de_exch[1] in list(s.exch_to_dxcc.keys()):
+        code, entity = s.exch_to_dxcc[qso.de_exch[1]]
+        qso.de_exch[1] = 'DX' + str(code)
+        s.stats['qsos_with_dx'] += 1
         return True
+    else:
+        code, entity = fix_exchange(s, qso.de_exch[1], qso.de_call, 0, "")
+        if code > 0:  # the sender is a foreign entity, so we will store the results of this get_dxcc call for later use in scoring and reporting
+            qso.de_exch[1] = 'DX' + str(code)
+            s.code_to_dxcc[code] = entity
+            s.exch_to_dxcc[qso.de_exch[1]] = (code, entity)
+            s.stats['dx_logs'] += 1
+            return True
     # see if de exchange is a county
-    elif qso.de_exch[1] in s.counties:
+    if qso.de_exch[1] in s.counties:
         # this is a TX log, so add it to the set of TX callsigns
         # is it mobile or fixed? check the cab.category for "MOBILE"
         if 'MOBILE' in cab.category:
@@ -94,10 +94,17 @@ def record_recipient_location(s, qso, result):
     # if dx_exch CAN be a country, fix the exchange to be "DX" + dxcc entity code (integer)
     # code, entity = get_dxcc(s, 'DX', qso.dx_call)
     # if entity != qso.dx_call and (qso.dx_exch[1].isalpha() or qso.dx_call[:2] == qso.dx_exch[1][:2] or len(qso.dx_exch[1]) == 3):
-    code, entity = fix_exchange(s, qso.dx_exch[1], qso.dx_call)
-    if code > 0:
-        # store the results of this get_dxcc call for later use in scoring and reporting
+    code = 0
+    if qso.dx_exch[1] in list(s.exch_to_dxcc.keys()):
+        code, entity = s.exch_to_dxcc[qso.dx_exch[1]]
+    else:
+        code, entity = fix_exchange(s, qso.dx_exch[1], qso.dx_call, 0, "")
+        s.exch_to_dxcc[qso.dx_exch[1]] = (code, entity)
         s.code_to_dxcc[code] = entity
+    if code > 0:
+        # fix the qso
+        qso.dx_exch[1] = 'DX' + str(code)
+        # store the results of this get_dxcc call for later use in scoring and reporting
         s.stats['qsos_with_dx'] += 1
         s.stats['with_receiver'] += 1
         s.stats['dx_worked'].add(entity)
