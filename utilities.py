@@ -72,14 +72,23 @@ def writefile(s, result, qso, intro, err_types = ['errors']):
             except:
                 pass
 
+# def generate_index_key(s, qso, call_to_use, mirror):
+#     # to generate the index key for the qso_index_dict
+#     # this is used to search for matches in cross_check
+#     if mirror == False:
+#         return call_to_use.split('/')[0] + qso.de_exch[1].split('/')[0].upper() + qso.dx_exch[1].split('/')[0].upper() + qso.mo.upper() + frequency_to_band_m(qso.freq)
+#     else:
+#         return call_to_use.split('/')[0] + qso.dx_exch[1].split('/')[0].upper() + qso.de_exch[1].split('/')[0].upper() + qso.mo.upper() + frequency_to_band_m(qso.freq)
+
+### NEW VERSION ignoring BOTH exchanges.
 def generate_index_key(s, qso, call_to_use, mirror):
     # to generate the index key for the qso_index_dict
     # this is used to search for matches in cross_check
     if mirror == False:
-        return call_to_use.split('/')[0] + qso.de_exch[1].split('/')[0].upper() + qso.dx_exch[1].split('/')[0].upper() + qso.mo.upper() + frequency_to_band_m(qso.freq)
+        return call_to_use.split('/')[0] + qso.mo.upper() + frequency_to_band_m(qso.freq)
     else:
-        return call_to_use.split('/')[0] + qso.dx_exch[1].split('/')[0].upper() + qso.de_exch[1].split('/')[0].upper() + qso.mo.upper() + frequency_to_band_m(qso.freq)
-
+        return call_to_use.split('/')[0] + qso.mo.upper() + frequency_to_band_m(qso.freq)
+    
 def is_fuzzy_match(x: str, y: str, max_missing: int = 2) -> bool:
     """
     Determines if callsign `y` could be a mistyping of callsign `x`.

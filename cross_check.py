@@ -102,7 +102,8 @@ def check_it(s, result, dx_result, qso):
         for p in potential_matches:
             # using Cabrillo package function
             # NOT checking time match and not checking exchanges
-            match = QSO.match_against(qso, p, -1, False) and qso.dx_exch[1] == p.de_exch[1]
+            match = QSO.match_against(qso, p, max_time_delta=-1, check_exch=False,
+                      check_band=True) and qso.dx_exch[1] == p.de_exch[1]
             if match:
                 capture_mobile(s, result, dx_result, qso, p)
                 return True
