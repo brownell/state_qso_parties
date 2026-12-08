@@ -33,13 +33,13 @@ from datetime import datetime
 from unittest import result
 from cabrillo.parser import parse_log_file
 from cabrillo.qso import frequency_to_band_m
-from utilities import generate_index_key, get_dxcc, writefile
-from global_stats import categorize_log, fix_exchange, record_recipient_location
+from utilities import generate_index_key, get_dxcc, writefile, fix_foreign_exch  
+from global_stats import categorize_log, record_recipient_location
 
 # Import your existing modules
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from config.config import (
-    CONTEST_YEAR, BATCH_INPUT_DIR, HQ_FIELDS, SCRIPT_DIR
+    CONTEST_YEAR, BATCH_INPUT_DIR, DEBUG, HQ_FIELDS, SCRIPT_DIR
 )
 
 def read_prepare(s):
@@ -90,8 +90,6 @@ def read_prepare(s):
             result_index += 1
         
         # update result if a DX station
-        result['dxcc_code'], result['dxcc_entity'] = get_dxcc(s, cab.location, cab.callsign)
-        s.code_to_dxcc[result['dxcc_code']] = result['dxcc_entity']
         result['cab'] = cab
         result['callsign'] = cab.callsign.upper().split('/')[0]
         process_result_qsos(s, result, cab)
@@ -107,6 +105,11 @@ def update_qso_index_dict(s, result, qso):
     record_recipient_location(s, qso, result)
     k = generate_index_key(s, qso, result['callsign'], False) # FALSE = key from de POV
     s.qso_index_dict[k].append(qso)
+    if 'OM2VL' in k and DEBUG:
+        temp = f"OM2VL:adding to index_dict: length: {len(s.qso_index_dict[k])} k: {k}\n"
+        # print(temp)
+        # writefile(s, result, qso, temp, ['debug'])
+        # breakpoint()
 
 def process_result_qsos(s, result, cab):
     
@@ -116,11 +119,14 @@ def process_result_qsos(s, result, cab):
     for num_qso, qso in enumerate(cab.qso):
         if uncategorized and num_qso < 5:
             # we will decrement this counter IFF we cannot categorize the log
-            # categorize_log also fixes the exchanges for qsos where the sender or reciever is a foreign entity to be "DX" + the DXCC codes.
             if not categorize_log(s, result, qso):
                 s.stats['uncategorized_logs'] += 1
             else:
                 uncategorized = False
+
+        # fixes the exchange for qsos where the receiver is a foreign entity to be "DX" + the DXCC codes.
+        fix_foreign_exch(s, qso)
+        
         s.stats['total_qsos'] += 1
         result['total_qsos'] += 1
         # just take the first part of each call sign

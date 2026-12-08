@@ -97,15 +97,8 @@ def check_it(s, result, dx_result, qso):
 
     # see if there are any PERFECT matches (except time)
     potential_matches = s.qso_index_dict[k]
-    if len(potential_matches) == 0:
-        match = get_near_match(s, qso, result, dx_result)
-        if match != None:
-            ''' the near_match (if one) is a receiver qso that does not
-                have all the correct information, so we give the points
-                to the sender, but mark the receiver's qso invalid'''
-            capture_mobile(s, result, dx_result, qso, match)
-            return True
-    else:
+    match = None
+    if len(potential_matches) > 0:
         for p in potential_matches:
             # using Cabrillo package function
             # NOT checking time match and not checking exchanges
@@ -113,18 +106,20 @@ def check_it(s, result, dx_result, qso):
             if match:
                 capture_mobile(s, result, dx_result, qso, p)
                 return True
-            ''' Check whether it is "close enough"
-            '''
-        match = get_near_match(s, qso, result, dx_result)
-        if match != None:
-            capture_mobile(s, result, dx_result, qso, p)
-            return True
+    ''' Check whether it is "close enough"
+    '''
+    match = get_near_match(s, qso, result, dx_result)
+    if match != None:
+        capture_mobile(s, result, dx_result, qso, match)
+        return True
         
     '''There was not a full or near match in the qsos of the
         receiver, so this is a NIL'''
-    if result['callsign'] == "OM2VT" or dx_result['callsign'] == "OM2VT":
-        print(f"OM2VT:NIL???: {result['callsign']} {dx_result['callsign']} {qso.de_call} {qso.dx_call} {qso.date} {qso.freq} {qso.mo} {qso.de_exch[1]} {qso.dx_exch[1]}")
-        print('break')
+    if dx_result['callsign'] == "OM2VL":
+        k = generate_index_key(s, qso, qso.dx_call, True)
+        temp = f"OM2VL:check_it: accessing index_dict: length: {len(s.qso_index_dict[k])} k: {k}\n"
+        # writefile(s, result, qso, temp, ['debug'])
+        # breakpoint()
     qso_nil(s, qso, result)
     return False
 

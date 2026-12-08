@@ -280,7 +280,7 @@ def _add_section(section, color, all_col_widths):
                 elif i == 4:
                     bg_color = colors.HexColor("#B2C9FA")
             if i > (len(table_rows) - 1):
-                print('break')
+                breakpoint()
             table_style_cmds.extend([('BACKGROUND', (0, i), (-1, i), bg_color)])
             
         # Create Table 
@@ -309,8 +309,7 @@ def _add_section(section, color, all_col_widths):
                 if not 0 <= normalized_row < nrows:
                     print(f"Table {table['title']!r} has {nrows} rows, but background command has invalid {label} row {row}: {command!r}"
                     )
-                    print('break')
-       
+                    breakpoint()       
         rows_in_table.setStyle(TableStyle(more_table_style_cmds + table_style_cmds))
         story.extend([rows_in_table])
         story.append(Spacer(1, 10))
@@ -319,7 +318,7 @@ def _finish_pdf_document():
     # print(f"length of story list: {len(story)}")
     # for index, item in enumerate(story):
     #     print(f"{index} {type(item).__name__}\n")
-    # print('break')
+    # breakpoint()
 
     import sys
     import traceback
