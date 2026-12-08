@@ -5,6 +5,13 @@
 		},
 		{
 			"path": "../cabrillo"
+<<<<<<< HEAD
+=======
+		},
+		
+		{
+			"path": "../tqp_data/batch_input/2026"
+>>>>>>> safe
 		}
 	],
 	"settings": {}

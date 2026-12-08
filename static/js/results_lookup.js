@@ -223,7 +223,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         if (result.qso_points > 0) {html += `<dt>Points for QSOs:</dt><dd>${result.qso_points.toLocaleString()}</dd>`
         }
-        if (result.total_multipliers> 0) {html += `<dt>Multipliers:</dt><dd>${result.cab_mobile_points.toLocaleString()}</dd>`
+        if (result.total_multipliers > 0) {html += `<dt>Multipliers:</dt><dd>${result.total_multipliers.toLocaleString()}</dd>`
         }
         
         html += `</dl>`
@@ -252,13 +252,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         if (result.nils) {html += `<dt>Not In Log (NIL) QSOs:</dt><dd>${result.nils}</dd>`
         }
-        if (result.busteds) {html += `<dt>Busted QSOs:</dt><dd>${result.busteds}</dd>`
-        }
+        html += `<dt>Busted QSOs:</dt><dd>${result.busteds}</dd>`
         if (result.dup_qsos) {html += `<dt>Duplicate QSOs:</dt><dd>${result.dup_qsos}</dd>`
         }
         if (result.invalid_exchange_qso) {html += `<dt>QSOs with Invalid Exchange):</dt><dd>${result.invalid_exchange_qso}</dd>`
-        }
-        if (result.nils) {html += `<dt>Not In Log (NIL):</dt><dd>${result.nils}</dd>`
         }
         if (result.other_invalid_qsos) {html += `<dt>Other Invalid QSOs:</dt><dd>${result.other_invalid_qsos}</dd>`
         }
@@ -285,9 +282,9 @@ document.addEventListener('DOMContentLoaded', function() {
             html += '</div>';
         }
         
-        // QSOs by Band
+        // Scored QSOs by Band
         if (result.qsos_by_band) {
-            html += `<div class="section-sub-header"><h4>QSOs by Band</h4></div>`
+            html += `<div class="section-sub-header"><h4>Scored QSOs by Band</h4></div>`
             html += '<div class="result-group2">';
             html += '<table class="result-table">';
             html += '<thead><tr><th>Band</th><th>Count</th></tr></thead>';
@@ -302,9 +299,9 @@ document.addEventListener('DOMContentLoaded', function() {
             html += '</div>';
         }
 
-        // QSOs by Mode
+        // Scored QSOs by Mode
         if (result.qsos_by_mode) {
-            html += `<div class="section-sub-header"><h4>QSOs by Mode</h4></div>`
+            html += `<div class="section-sub-header"><h4>Scored QSOs by Mode</h4></div>`
             html += '<div class="result-group2">';
             html += '<table class="result-table">';
             html += '<thead><tr><th>Mode</th><th>Count</th></tr></thead>';
@@ -319,9 +316,9 @@ document.addEventListener('DOMContentLoaded', function() {
             html += '</div>';
         }
 
-        // QSOs by Hour
+        // Scored QSOs by Hour
         if (result.qsos_by_hour) {
-            html += `<div class="section-sub-header"><h4>QSOs by Hour</h4></div>`
+            html += `<div class="section-sub-header"><h4>Scored QSOs by Hour</h4></div>`
             html += '<div class="result-group2">';
             html += '<table class="result-table">';
             html += '<thead><tr><th>Hour (1400Z on 9/19 until 0200Z on 9/20 and 1400Z until 2000Z 2/20)</th><th>Count</th></tr></thead>';
@@ -386,7 +383,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // errors and warnings
         if (result.errors && result.errors.length > 0) {
             html += '<div class="result-group2">';
-            html += '<h4>Errors</h4>';
+            html += '<h2>QSO Errors (ordered by time)</h2>';
             html += '<ul class="error-list">';
             result.errors.forEach(error => {
                 html += `<li class="error-list-item">${error}</li>`;

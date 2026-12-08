@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 from datetime import datetime, timezone
 from share import SHARED as s
-from config.config import DATABASE_FILE, DB_DROP,  CONVERT, REPORTS_ONLY
+from config.config import DATABASE_FILE, DB_DROP,  CONVERT, DEBUG, REPORTS_ONLY
 from config.config_txqp import RANKINGS, CATCONVERSIONS
 from reportlab.lib.units import inch
 
@@ -82,7 +82,6 @@ def create_tables():
                 worked_counties_mobile TEXT,
                 cab_mobile_points INTEGER,
                 mtb_mobile_points INTEGER,
-                mobile_counties_worked TEXT,
                 worked_special_station INTEGER,
                 qsos_by_band TEXT,
                 qsos_by_mode TEXT,
@@ -192,7 +191,7 @@ class ContestDatabase:
             'ph_qsos', 'dg_qsos', 'ry_qsos', 'score_wo_bonus',
             'special_station_contacts', 'claimed_score', 'uniques', 'nils',
             'busteds', 'dup_qsos', 'category_rank', 
-            'other_invalid_qsos'
+            'other_invalid_qsos', 'dxcc_code'
         ],
         'string': [  # from the result object
             'year',   'dxcc_entity'
@@ -207,7 +206,7 @@ class ContestDatabase:
             'category_mode', 'category_power', 'category_station', 
             'cat', 'claimed_score', 'category_power', 'category_station', 'callsign',
         ],
-        'dict': ['qsos_by_band', 'qsos_by_mode','mobile_activation_counts', 'worked_counties_mobile', 'mobile_counties_worked']
+        'dict': ['qsos_by_band', 'qsos_by_mode','mobile_activation_counts', 'worked_counties_mobile']
         }
         self.stats_fields = {
             'integer': ['total_logs', 'rejected_logs', 'dx_logs', 'us_logs', 'cdn_logs', 'tx_mobile_logs', 'tx_fixed_logs', 'unclassed_logs', 'total_qsos', 'valid_qsos', 'qsos_with_tx', 'qsos_with_us', 
@@ -394,7 +393,9 @@ class ContestDatabase:
         db_result = self._serialize_result(stats, self.field_types, self.stats_fields)
 
         json_stats = json.dumps(db_result)
-        s.out_files['debug'].write(json_stats)
+        if DEBUG:
+            s.out_files['debug'].write(f"save_stats: {year}: {json_stats}\n")
+            s.out_files['debug'].write(json_stats)
 
         # Build SQL
         
@@ -402,7 +403,8 @@ class ContestDatabase:
         sql = f'''INSERT OR REPLACE INTO contest_stats (year, stats) VALUES (?, ?);'''
         
         values = [year, json.dumps(db_result)]
-        s.out_files['debug'].write(json.dumps(db_result))
+        if DEBUG:
+            s.out_files['debug'].write(json.dumps(db_result))
         
         try:
             with sqlite3.connect(self.db_path) as conn:

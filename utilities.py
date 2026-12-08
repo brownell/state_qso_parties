@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 from cabrillo import QSO
 from share import SHARED as s
 from config.config_txqp import STATISTICS_TEXT
+from config.config import DEBUG
 import re
 from cabrillo.qso import frequency_to_band_m
 
@@ -19,14 +20,14 @@ my_lookup_lib = LookupLib(lookuptype='countryfile', filename='./reference_data/c
 my_callinfo = Callinfo(my_lookup_lib)
 
 def exch_to_dxcc(s, exch):
-    if exch in (s.exch_to_dxcc):
-        return s.exch_to_dxcc(exch)
+    if exch in list(s.exch_to_dxcc.keys()):
+        return s.exch_to_dxcc[exch]
     else:
         return None, None
 
 def code_to_dxcc(s, code):
-    if code in (s.code_to_dxcc):
-        return s.code_to_dxcc(code)
+    if code in list(s.code_to_dxcc.keys()):
+        return s.code_to_dxcc[code]
     else:
         return None
 
@@ -71,14 +72,23 @@ def writefile(s, result, qso, intro, err_types = ['errors']):
             except:
                 pass
 
+# def generate_index_key(s, qso, call_to_use, mirror):
+#     # to generate the index key for the qso_index_dict
+#     # this is used to search for matches in cross_check
+#     if mirror == False:
+#         return call_to_use.split('/')[0] + qso.de_exch[1].split('/')[0].upper() + qso.dx_exch[1].split('/')[0].upper() + qso.mo.upper() + frequency_to_band_m(qso.freq)
+#     else:
+#         return call_to_use.split('/')[0] + qso.dx_exch[1].split('/')[0].upper() + qso.de_exch[1].split('/')[0].upper() + qso.mo.upper() + frequency_to_band_m(qso.freq)
+
+### NEW VERSION ignoring BOTH exchanges.
 def generate_index_key(s, qso, call_to_use, mirror):
     # to generate the index key for the qso_index_dict
     # this is used to search for matches in cross_check
     if mirror == False:
-        return call_to_use.split('/')[0] + qso.de_exch[1].split('/')[0].upper() + qso.dx_exch[1].split('/')[0].upper() + qso.mo.upper() + frequency_to_band_m(qso.freq)
+        return call_to_use.split('/')[0] + qso.mo.upper() + frequency_to_band_m(qso.freq)
     else:
-        return call_to_use.split('/')[0] + qso.dx_exch[1].split('/')[0].upper() + qso.de_exch[1].split('/')[0].upper() + qso.mo.upper() + frequency_to_band_m(qso.freq)
-
+        return call_to_use.split('/')[0] + qso.mo.upper() + frequency_to_band_m(qso.freq)
+    
 def is_fuzzy_match(x: str, y: str, max_missing: int = 2) -> bool:
     """
     Determines if callsign `y` could be a mistyping of callsign `x`.
@@ -149,7 +159,12 @@ def get_near_match(s, qso, result, dx_result, within: int = 1):
                 break
         continue # matched on base values in qsos   
     if matched_q == None:
-        qso_nil(s, qso, result)
+        if qso.dx_call == "OM2VL" and DEBUG:
+            k = generate_index_key(s, qso, qso.dx_call, True)
+            temp = f"OM2VL:get_near_match:accessing index_dict: length: {len(s.qso_index_dict[k])} k: {k}\n"
+            # writefile(s, result, qso, temp, ['debug'])
+            # breakpoint()
+        # qso_nil(s, qso, result)
         return None
     else:
         qso_busted(s, matched_q, dx_result)
@@ -162,6 +177,12 @@ def qso_busted(s, qso, result):
     s.stats['invalidated_qsos'] += 1
     result['busteds'] += 1
     result['busted_calls'].append([qso.de_call, qso.dx_call])
+    if qso.dx_call == "OM2VL" or qso.de_call == "OM2VL":
+        temp = f"OM2VL:Busted for sender {qso.de_call}:"
+        # print(temp)
+        # writefile(s, result, qso, temp, ['debug'])
+        # breakpoint()
+    result['errors'].append([f"Busted: QSO was busted : {str(qso)}"])
     s.stats['busteds'] += 1
     s.stats['busted_calls'].append([qso.de_call, qso.dx_call])
     writefile(s, result, qso, "Busted: error in sender log in fuzzy match", ['busteds', 'errors'])
@@ -171,16 +192,26 @@ def qso_nil(s, qso, result):
     s.stats['invalidated_qsos'] += 1
     result['nils'] += 1
     result['nil_calls'].append([qso.de_call, qso.dx_call])
+    if qso.dx_call == "OM2VL" or qso.de_call == "OM2VL":
+        temp = f"OM2VL:NIL for sender {qso.de_call}:"
+        # print(temp)
+        # writefile(s, result, qso, temp, ['debug'])
+        # breakpoint()
+    result['errors'].append([f"NIL: not in receiver's log: {str(qso)}"])
     s.stats['nils'] += 1
     s.stats['nil_calls'].append([qso.de_call, qso.dx_call])
-    writefile(s, result, qso, "Not In Log: no match found in dx_call's log", ['nils'])
+    writefile(s, result, qso, "Not In Log: not in dx_call's log", ['nils'])
 
 def capture_mobile(s, result, dx_result, qso, match):
     '''mobile_activation counts = {'county': # activations}
         worked_counties_mobile = {mobile call:  set(counties mobile contacted in)}
         call capture_qsos twice, reversing the order of the arguments
         to account for either of the ops being modile'''
-    if qso.de_call not in s.mobile_callsigns and match != None and match.de_call not in s.mobile_callsigns:
+    if match != None and qso.de_call not in s.mobile_callsigns and match.de_call not in s.mobile_callsigns and qso.dx_call not in s.mobile_callsigns and match.dx_call not in s.mobile_callsigns:
+    # if result['cab'].category_station == "MOB" or dx_result['cab'].category_station == "MOB":
+        if qso.de_call == "OM2VL" or match.de_call == "OM2VL" or qso.dx_call == "OM2VL" or match.dx_call == "OM2VL":
+            temp = f"NO MOBILE: None of {qso.de_call} nor {match.de_call} nor {qso.dx_call} nor {match.dx_call} are mobile, so not capturing mobile contacts"
+            writefile(s, result, qso, temp, ['debug'])
         return
     # for the mobile users, save the county they are activating
     if qso.de_call in s.mobile_callsigns:
@@ -214,6 +245,33 @@ def fix_stats(s):
     s.stats['num_counties_activated_mobile'] = 0
 
     save_stats(s, "Statistics")
+
+def fix_foreign_exch(s, qso):
+    # if qso.de_call == "OM2VL" :
+    #     print(f"OM2VL:fix_foreign_exch: {str(qso)}")
+    # fixes the SENDER exchange if qsos SENDER is a foreign entity, to be "DX" + the DXCC codes.
+    if qso.de_exch[1] in list(s.exch_to_dxcc.keys()):
+        code, entity = s.exch_to_dxcc[qso.de_exch[1]]
+    else:
+        code, entity = get_dxcc(s, qso.de_exch[1], qso.de_call)
+        if code == 0:
+            s.exch_to_dxcc[qso.de_exch[1]] = (code, entity)
+    if code > 0:  # the sender is a foreign entity, so we will store the results of this get_dxcc call for later use in scoring and reporting
+        qso.de_exch[1] = 'DX' + str(code)
+        s.code_to_dxcc[code] = entity
+        s.exch_to_dxcc[qso.de_exch[1]] = (code, entity)
+
+    # fixes the RECEIVER exchange if qsos RECEIVER is a foreign entity, to be "DX" + the DXCC codes.
+    if qso.dx_exch[1] in list(s.exch_to_dxcc.keys()):
+        code, entity = s.exch_to_dxcc[qso.dx_exch[1]]
+    else:
+        code, entity = get_dxcc(s, qso.dx_exch[1], qso.dx_call)
+        if code == 0:
+            s.code_to_dxcc[code] = entity
+            s.exch_to_dxcc[qso.dx_exch[1]] = (code, entity)
+    if code > 0:  # the sender is a foreign entity, so we will store the results of this get_dxcc call for later use in scoring and reporting
+        qso.dx_exch[1] = 'DX' + str(code)
+    # breakpoint()
 
 def save_stats(s, message):
     stats_keys = list(s.stats.keys())
