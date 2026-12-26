@@ -75,9 +75,9 @@ def generate_index_key(s, qso, call_to_use, mirror):
     # to generate the index key for the qso_index_dict
     # this is used to search for matches in cross_check
     if mirror == False:
-        return call_to_use.split('/')[0] + qso.de_exch[1].split('/')[0].upper() + qso.dx_exch[1].split('/')[0].upper() + qso.mo.upper() + frequency_to_band_m(qso.freq)
+        return call_to_use.split('/')[0] + qso.de_exch[1].split('/')[0].upper() + qso.dx_exch[1].split('/')[0].upper() + frequency_to_band_m(qso.freq)
     else:
-        return call_to_use.split('/')[0] + qso.dx_exch[1].split('/')[0].upper() + qso.de_exch[1].split('/')[0].upper() + qso.mo.upper() + frequency_to_band_m(qso.freq)
+        return call_to_use.split('/')[0] + qso.dx_exch[1].split('/')[0].upper() + qso.de_exch[1].split('/')[0].upper() + frequency_to_band_m(qso.freq)
 
 def is_fuzzy_match(x: str, y: str, max_missing: int = 2) -> bool:
     """
@@ -113,7 +113,7 @@ def is_fuzzy_match(x: str, y: str, max_missing: int = 2) -> bool:
     return lcs_length >= len(x) - max_missing
 
 def is_exchange_match(qso, dx_qso, min_time, max_time) -> bool:
-    # frequency, mode, and the sender's callsign must match
+    # frequency,  and the sender's callsign must match
     # and the time must be a near match
     if min_time <= getattr(dx_qso, 'date') <= max_time:
         if is_fuzzy_match(qso.de_exch[1], dx_qso.dx_exch[1]) and is_fuzzy_match(qso.dx_exch[1], dx_qso.de_exch[1]) :
@@ -138,7 +138,7 @@ def get_near_match(s, qso, result, dx_result, within: int = 1):
         # everything must match Exactly except the callsign.
         # we know the qso.dx_call == q.de_call, because we would not be
         # looking in this log file otherwise
-        if not (frequency_to_band_m(q.freq) == frequency_to_band_m(q.freq) and q.mo == q.mo and qso.de_call == q.dx_call and (min_time <= getattr(q, 'date') <= max_time)):
+        if not (frequency_to_band_m(q.freq) == frequency_to_band_m(q.freq) and qso.de_call == q.dx_call and (min_time <= getattr(q, 'date') <= max_time)):
             continue
         potential_fuzzies += 1
         # if exch exact, calls must fuzzy match

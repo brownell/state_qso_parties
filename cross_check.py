@@ -95,6 +95,7 @@ def check_it(s, result, dx_result, qso):
         writefile(s, result, qso, 'BAD DATE/TIME: QSO time not within contest times:', ['errors'])
     k = generate_index_key(s, qso, qso.dx_call, True) # from the dx POV
 
+
     # see if there are any PERFECT matches (except time)
     potential_matches = s.qso_index_dict[k]
     if len(potential_matches) == 0:
@@ -109,7 +110,8 @@ def check_it(s, result, dx_result, qso):
         for p in potential_matches:
             # using Cabrillo package function
             # NOT checking time match and not checking exchanges
-            match = QSO.match_against(qso, p, -1, False, True, False) and qso.dx_exch[1] == p.de_exch[1]
+            match = qso.match_against(p, max_time_delta=-1, check_exch=False,
+                      check_band=True, check_mode=False) and qso.dx_exch[1] == p.de_exch[1]
             if match:
                 capture_mobile(s, result, dx_result, qso, p)
                 return True
