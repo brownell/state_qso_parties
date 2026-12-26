@@ -6,6 +6,12 @@
 
 # Overview
 
+CAB object:
+{'callsign': 'AA0AW', 'operators': ['AA0AW'], 'contest': 'TXQP', 'claimed_score': 6156, 'certificate': None, 'category_operator': 'SINGLE-OP', 'category_assisted': 'ASSISTED', 'category_band': 'ALL', 'category_power': 'LOW', 'category_mode': 'MIXED', 'category_station': 'FIXED', 'category_time': None, 'category_transmitter': 'ONE', 'category_overlay': None, 'offtime': None, 'club': None, 'name': 'Douglas Nelson', 'email': 'KJ5BYZ@gmail.com', 'location': 'MN', 'grid_locator': 'EN36VQ', 'address': ['1411 101st Avenue West'], 'address_city': 'Duluth', 'address_state_province': 'MN', 'address_postalcode': '55808-1618', 'address_country': 'UNITED STATES', 'created_by': 'N1MM Logger+ 1.0.10919.0', 'soapbox': None}
+
+QSO object:
+{'freq': '21040', 'mo': 'CW', 'date': datetime.datetime(2026, 9, 19, 19, 32), 'de_call': 'AA0AW', 'de_exch': ['599','MN'], 'dx_call': 'K5OT', 'dx_exch': ['599', 'BLAN'], 't': None, 'valid': True}
+
 ## What it does and produces
 This software processes log files that have been captured and pre-processed by the log upload system created by Bruce Horn, WA7BNM, bhorn@hornucopia.com . TXQP's site hosted by Bruce is at https://txqp.contesting.com/. Log files MUST be obtained from this system. It does two important things. It makes sure the log file is valid Cabrillo. And it makes operators fill out a form and select from a list of options, and using that it "standardizes" the Cabrillo values. An example of this is the entry of the "CLUB" name for the TQP.
 

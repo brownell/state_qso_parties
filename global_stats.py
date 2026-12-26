@@ -16,54 +16,35 @@ from config.config import (
     CONTEST_YEAR, BATCH_INPUT_DIR, HQ_FIELDS, SCRIPT_DIR, 
 )
 
-def fix_exchange(s, exchange, callsign, code = 0, entity=""):
-    """
-    Fix the exchange to be "DX" + the DXCC code (integer) if the exchange is a foreign exchange.
-    This function is called after reading and preparing each log file.
-    It checks the exchange to determine if it is a foreign exchange, and if so, it modifies the exchange to be "DX" + the DXCC code.
-    Returns True if was a foreign exchange, False if not.
-    """
-    if entity == "":
-        code, entity = get_dxcc(s, 'DX', callsign)
-    if entity != callsign and exchange.isalpha():
-        # store the results of this get_dxcc call for later use in scoring and reporting
-        s.code_to_dxcc[code] = entity
-        exchange = 'DX' + str(code)
-    return code, entity
-
 def categorize_log(s, result, qso):
     """
-    Categorize the log based on the exchanges in the QSOs.
+    Categorize the log based on the exchanges in the first QSOs.
     This function is called after reading and preparing each log file.
     It checks the exchanges in the QSOs to determine if the log is from a TX county, state, province, or DX station.
     It also updates the stats counters for the number of logs in each category.
+    And it modifies the exchanges for qsos where the sender or reciever is a foreign entity to be "DX" + the DXCC codes.
     """
-    # categorize the logs as to where they come from
-    # we can't just compare the exchanges to the lists of counties, states, and provinces because
-    # some of the foreigh exchanges may have the same string as these. So first we need to check
-    # the sender and receiver exchanges, and capture the DXCC information for them if 
-    # the are foreign. We also modify the exchanges to be "DX" + the DXCC code 
-    #  so that we can use them in scoring and reporting.
-    
-    # categorize the logs as to where they come from
-    # we can't just compare the exchanges to the lists of counties, states, and provinces because
-    # some of the foreigh exchanges may have the same string as these. So first we need to check
-    # the sender and receiver exchanges, and capture the DXCC information for them if 
-    # the are foreign. We also modify the exchanges to be "DX" + the DXCC code 
-    #  so that we can use them in scoring and reporting.
+  
     cab = result['cab']
 
     # first look at the sender, since we have the result and cab object
     # if de_exch CAN be a country, fix the exchange to be "DX" + dxcc entity code (integer)
-    code, entity = fix_exchange(s, qso.de_exch[1], qso.de_call, result['dxcc_entity'])
-    if code > 0:
-        s.stats['dx_logs'] += 1
-        return True
+    if qso.de_exch[1] in list(s.exch_to_dxcc.keys()):
+        code, entity = s.exch_to_dxcc[qso.de_exch[1]]
+        if code > 0:
+            qso.de_exch[1] = 'DX' + str(code)
+            s.stats['qsos_with_dx'] += 1
+            return True
+    else:
+        code, entity = get_dxcc(s, qso.de_exch[1], qso.de_call)
+        if code > 0:  # the sender is a foreign entity
+            s.stats['dx_logs'] += 1
+            return True
     # see if de exchange is a county
-    elif qso.de_exch[1] in s.counties:
+    if qso.de_exch[1] in s.counties:
         # this is a TX log, so add it to the set of TX callsigns
         # is it mobile or fixed? check the cab.category for "MOBILE"
-        if 'MOBILE' in cab.category:
+        if cab.category_station == "MOB":
             s.mobile_callsigns.add(cab.callsign)
             s.stats['tx_mobile_logs'] += 1
             return True
@@ -83,6 +64,7 @@ def categorize_log(s, result, qso):
     else:
         qso.valid = False  # so it will not be used in scoring
         writefile(s, result, qso, 'Invalid QSO: bad de exchange', ['errors', 'other_invalid_qsos'])
+        result['errors'].append([f"Invalid QSO: bad de exchange: {str(qso)}"])
         result['other_invalid_qsos'] += 1
         s.stats['other_invalid_qsos'] += 1
         s.stats['invalidated_qsos'] += 1
@@ -126,6 +108,7 @@ def record_recipient_location(s, qso, result, record_stats = False):
     else:
         qso.valid = False  # so it will not be used in scoring
         writefile(s, result, qso, 'Invalid QSO: bad dx exchange', ['errors', 'other_invalid_qsos'])
+        result['errors'].append([f"Invalid QSO: bad dx exchange: {str(qso)}"])
         result['other_invalid_qsos'] += 1
         s.stats['other_invalid_qsos'] += 1
         s.stats['invalidated_qsos'] += 1

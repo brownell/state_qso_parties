@@ -39,7 +39,7 @@ from global_stats import categorize_log, record_recipient_location
 # Import your existing modules
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from config.config import (
-    CONTEST_YEAR, BATCH_INPUT_DIR, HQ_FIELDS, SCRIPT_DIR
+    CONTEST_YEAR, BATCH_INPUT_DIR, DEBUG, HQ_FIELDS, SCRIPT_DIR
 )
 
 def read_prepare(s):
@@ -90,21 +90,29 @@ def read_prepare(s):
             result_index += 1
         
         # update result if a DX station
-        result['dxcc_code'], result['dxcc_entity'] = get_dxcc(s, cab.location, cab.callsign)
-        s.code_to_dxcc[result['dxcc_code']] = result['dxcc_entity']
         result['cab'] = cab
         result['callsign'] = cab.callsign.upper().split('/')[0]
-        update_qso_index_dict(s, result, cab)
+        process_result_qsos(s, result, cab)
         # result['header_attribs'] = vars(cab)
         s.results.append(result)
-   
-def update_qso_index_dict(s, result, cab):
-    """
-    Update the qso_index_dict for quick lookup of QSOs by 
-    received call (dx_call in the cabrillo object) plus mode plus band
-    This function is called after reading and preparing each log file.
-    """
-    # 14037 CW 2026-09-19 1929 AA0AW 599 MN AD4EB 599 MARI
+
+def update_qso_index_dict(s, result, qso):
+    # Add VALID QSO to qso_index_dict for quick lookup of QSOs by received call (dx_call in the cabrillo object) plus mode plus band
+
+    result['valid_qsos'] += 1
+    # capture the stats about the receiver of this contact
+    # record_recipient_location also fixes the exchanges for qsos where the reciever is a foreign entity to be "DX" + the DXCC codes.
+    record_recipient_location(s, qso, result)
+    k = generate_index_key(s, qso, result['callsign'], False) # FALSE = key from de POV
+    s.qso_index_dict[k].append(qso)
+    if 'OM2VL' in k and DEBUG:
+        temp = f"OM2VL:adding to index_dict: length: {len(s.qso_index_dict[k])} k: {k}\n"
+        # print(temp)
+        # writefile(s, result, qso, temp, ['debug'])
+        # breakpoint()
+
+def process_result_qsos(s, result, cab):
+    
     uncategorized = True
 
     # print(f"BEGIN index_dict: qso_count: {qso_count} total: {result['total_qsos']} valid: {result['valid_qsos']} call: {result['callsign']}")
@@ -115,6 +123,10 @@ def update_qso_index_dict(s, result, cab):
                 s.stats['uncategorized_logs'] += 1
             else:
                 uncategorized = False
+
+        # fixes the exchange for qsos where the receiver is a foreign entity to be "DX" + the DXCC codes.
+        fix_foreign_exch(s, qso)
+        
         s.stats['total_qsos'] += 1
         result['total_qsos'] += 1
         # just take the first part of each call sign

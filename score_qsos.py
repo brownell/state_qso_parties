@@ -169,7 +169,10 @@ def score_an_operator(s, r):
 
         ''' Bonus points for ALL operators for each county in which
             they worked a mobile operator'''
-        r['mtb_mobile_points'] += (int(len(r['worked_counties_mobile'])  / ( MOBILE_REQUIRED_QSOS))) * COUNTIES_WORKED_POINTS
+
+        if len(r['worked_counties_mobile']) > 0:
+            for call in list(r['worked_counties_mobile'].keys()):
+                r['mtb_mobile_points'] += (int(len(r['worked_counties_mobile'][call])  / ( MOBILE_REQUIRED_QSOS))) * COUNTIES_WORKED_POINTS
         r['final_score'] = r['score_wo_bonus'] + r['mtb_mobile_points'] +  r['cab_mobile_points']
     except Exception as e:
         s.stats['exceptions'].append(f"score op: {r['callsign']}: {e}")
