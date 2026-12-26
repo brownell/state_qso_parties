@@ -71,7 +71,7 @@ TXM = []
 
 FINAL_REPORT_TXT = """
 Congratulations to all participants in the Texas QSO Party!<br/><br/>The Texas DX Society is proud to present the final results.<br/>
-Thank you for your participation and we look forward to seeing you next year!<br/><br/>73,<br/>Texas DX Society<br/><br/><br/>In the tables Score is the score including the total bonus points which is the sum of the following two types of bonus points available in the TQP whereas w/o Bonus is the score before applying the bonus points.<br/><br/>Mobile Tracking Bonus (MTB):  For any station, fixed or mobile, a bonus of 500 points is awarded for each group of five different counties that the station has a QSO with a given mobile.<br/><br/>Mobile County Activation Bonus (CAB): Each county from which a mobile makes five or more contacts earns the mobile a bonus of 1000 points. This bonus is only available to mobile operators.<br/><br/>
+Thank you for your participation and we look forward to seeing you next year!<br/><br/>73,<br/>Texas DX Society<br/><br/><br/>In the tables Score is the score including the total bonus points which is the sum of the following two types of bonus points available in the TXQP whereas w/o Bonus is the score before applying the bonus points.<br/><br/>Mobile Tracking Bonus (MTB):  For any station, fixed or mobile, a bonus of 500 points is awarded for each group of five different counties that the station has a QSO with a given mobile.<br/><br/>Mobile County Activation Bonus (CAB): Each county from which a mobile makes five or more contacts earns the mobile a bonus of 1000 points. This bonus is only available to mobile operators.<br/><br/>
 """
 STATISTICS_TEXT_FINAL_REPORT = {
     # LOGS
