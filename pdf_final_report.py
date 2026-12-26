@@ -92,10 +92,11 @@ intro_style = ParagraphStyle(
     'IntroStyle',
     parent=styles['Normal'],
     fontName='Times-Roman',
-    fontSize=11,
-    spaceAfter=16,
-    leftIndent=10,
-    rightIndent=10,
+    fontSize=16,
+    leading=22,
+    spaceAfter=12,
+    leftIndent=40,
+    rightIndent=40,
     borderWidth=0,
     borderColor=colors.HexColor('#000000'),
     borderPadding=6
@@ -194,8 +195,10 @@ def generate_final_report_pdf(s, year: str):
         8: [0.7*inch, 0.9*inch, 0.9*inch, 0.7 * inch,  0.7 * inch, 0.8*inch,     inch, 0.6*inch],
         4: [0.7*inch, 4 * inch, inch, inch],
         3: [inch, inch, 1.1 * inch],
+
         'Number of Logs by Hour': [3.5 * inch, inch, 1.1 * inch],
         'Number of Logs by Category': [1.5*inch, 5.0 * inch, 0.8 * inch, 0.8*inch],
+        'QSOs with TX as Sender<br/>Not as Desitination': [2.3 * inch, inch, 1.1 * inch],
     }
 
     for section_config in RANK_TABLES:

@@ -10,6 +10,7 @@ from utilities import get_dxcc
 from database import save_result
 from share import SHARED as s
 from utilities import writefile, code_to_dxcc, exch_to_dxcc
+from global_stats import record_recipient_location
 from config import COUNTIES_ACTIVATED_POINTS, COUNTIES_WORKED_POINTS, MOBILE_REQUIRED_QSOS, CONTEST_YEAR
 qso_types = ['CW', 'PH', 'DG', 'RY']
 qso_type_names = ['cw_qsos', 'ph_qsos', 'dg_qsos', 'dg_qsos']
@@ -126,6 +127,7 @@ def score_a_qso(s, r, q, dup):
         s.stats['scored_hour'] += 1
 
         s.stats['scored_qsos'] += 1
+        record_recipient_location(s, q, r, True)
 
     except Exception as e:
         s.stats['exceptions'].append(f"while scoring: {str(q)}: {q.valid}: {e}")

@@ -88,35 +88,41 @@ def categorize_log(s, result, qso):
         s.stats['invalidated_qsos'] += 1
         return False
 
-def record_recipient_location(s, qso, result):
+def record_recipient_location(s, qso, result, record_stats = False):
     # look at the receiver of the QSO
     # have the result and cab objects
     # if dx_exch CAN be a country, fix the exchange to be "DX" + dxcc entity code (integer)
-    # code, entity = get_dxcc(s, 'DX', qso.dx_call)
-    # if entity != qso.dx_call and (qso.dx_exch[1].isalpha() or qso.dx_call[:2] == qso.dx_exch[1][:2] or len(qso.dx_exch[1]) == 3):
+    # in all cases where the recipient is not a TX county, the sender MUST be a TX county, so we don't need to check the sender's exchange here.
+    # But when the desination is a TX county, we need to check the sender's exchange to see if it is a TX county, state, or province.
     code, entity = fix_exchange(s, qso.dx_exch[1], qso.dx_call)
-    if code > 0:
+    if code > 0:  # recipient is DX
         # store the results of this get_dxcc call for later use in scoring and reporting
         s.code_to_dxcc[code] = entity
-        s.stats['qsos_with_dx'] += 1
-        s.stats['with_receiver'] += 1
-        s.stats['dx_worked'].add(entity)
-        result['dx_worked'].add(entity)
-    elif qso.dx_exch[1] in s.counties:
-        s.stats['qsos_with_tx'] += 1
-        s.stats['with_receiver'] += 1
-        s.stats['counties_worked'].add(qso.dx_exch[1])
-        result['counties_worked'].add(qso.dx_exch[1])
-    elif qso.dx_exch[1] in s.provinces or (len(qso.dx_exch[1]) > 2 and qso.dx_exch[1][:2] == qso.dx_call[:2]):
-        s.stats['qsos_with_canada'] += 1
-        s.stats['with_receiver'] += 1
-        s.stats['provinces_worked'].add(qso.dx_exch[1])
-        result['provinces_worked'].add(qso.dx_exch[1])
-    elif qso.dx_exch[1] in s.states:
-        s.stats['qsos_with_us'] += 1
-        s.stats['with_receiver'] += 1
-        s.stats['states_worked'].add(qso.dx_exch[1])
-        result['states_worked'].add(qso.dx_exch[1])
+        if record_stats:
+            s.stats['qsos_tx_to_dx'] += 1
+            s.stats['with_receiver'] += 1
+            s.stats['dx_worked'].add(entity)
+            result['dx_worked'].add(entity)
+    elif qso.dx_exch[1] in s.counties: # recipient is TX county
+        if qso.de_exch[1] in s.counties and record_stats: # sender is also TX county
+            s.stats['qsos_tx_to_tx'] += 1
+        if record_stats:
+            s.stats['qsos_all_to_tx'] += 1 # 'all_to_tx' is a superset of 'tx_to_tx'
+            s.stats['with_receiver'] += 1
+            s.stats['counties_worked'].add(qso.dx_exch[1])
+            result['counties_worked'].add(qso.dx_exch[1])
+    elif qso.de_exch[1] in s.counties and (qso.dx_exch[1] in s.provinces or (len(qso.dx_exch[1]) > 2 and qso.dx_exch[1][:2] == qso.dx_call[:2])):  # recipient is Canadian province
+        if record_stats:
+            s.stats['qsos_tx_to_canada'] += 1
+            s.stats['with_receiver'] += 1
+            s.stats['provinces_worked'].add(qso.dx_exch[1])
+            result['provinces_worked'].add(qso.dx_exch[1])
+    elif qso.de_exch[1] in s.counties and qso.dx_exch[1] in s.states:
+        if record_stats:
+            s.stats['qsos_tx_to_us'] += 1
+            s.stats['with_receiver'] += 1
+            s.stats['states_worked'].add(qso.dx_exch[1])
+            result['states_worked'].add(qso.dx_exch[1])
     else:
         qso.valid = False  # so it will not be used in scoring
         writefile(s, result, qso, 'Invalid QSO: bad dx exchange', ['errors', 'other_invalid_qsos'])

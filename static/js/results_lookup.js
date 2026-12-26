@@ -85,14 +85,13 @@ document.addEventListener('DOMContentLoaded', function() {
         showLoading();
 
         try {
-            const response = await fetch(`/api/final_report/2026.pdf`);
+            const response = await fetch(`/api/final_report/2026`);
             const data = await response.json();
 
             hideLoading();
 
             if (data.success) {
-                displayFinalReport(data.html);
-                scrollToResults();
+                showMessage('Final report opened in another browser tab', 'success');
             } else {
                 showMessage(data.error || 'Final report not found', 'error');
             }

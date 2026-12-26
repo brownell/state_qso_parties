@@ -34,7 +34,7 @@ from unittest import result
 from cabrillo.parser import parse_log_file
 from cabrillo.qso import frequency_to_band_m
 from utilities import generate_index_key, get_dxcc, writefile
-from global_stats import categorize_log, fix_exchange, record_recipient_location
+from global_stats import categorize_log, record_recipient_location
 
 # Import your existing modules
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -162,7 +162,7 @@ def update_qso_index_dict(s, result, cab):
             writefile(s, result, 'One or both exchanges is "TX":', ['errors'])
             continue
 
-        got_location = record_recipient_location(s, qso, result)
+        got_location = record_recipient_location(s, qso, result, False)
         if not got_location:
             # this is an invalid QSO, so we will not score it
             continue
@@ -170,7 +170,6 @@ def update_qso_index_dict(s, result, cab):
         # This is now a VALID QSO
         result['valid_qsos'] += 1
         # capture the stats about the receiver of this contact
-        record_recipient_location(s, qso, result)
         k = generate_index_key(s, qso, result['callsign'], False) # FALSE = key from de POV
         s.qso_index_dict[k].append(qso)
 

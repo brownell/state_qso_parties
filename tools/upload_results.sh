@@ -27,7 +27,7 @@ put static/pdfs/final_report_2026.pdf /app/static/pdfs/final_report_2026.pdf
 cd /app/static/pdfs
 ls
 
-fly ssh sftp put ../tqp_data/database/tqp.db /data/txqp.db
+fly ssh sftp put ../tqp_data/database/txqp.db /data/txqp.db
 cd /app/static/pdfs
 ls
 EOF
@@ -72,7 +72,7 @@ EOF
 # echo "============================="
 # echo "📤 Uploading to Fly.io... for db"
 # flyctl ssh sftp shell << EOF
-# put ../txqp_data/database/tqp.db /data/txqp.db
+# put ../txqp_data/database/txqp.db /data/txqp.db
 # cd /app/temp
 # EOF
 # read -rsp $'Uploaded DB ....Press any key to continue...\n' -n1

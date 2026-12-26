@@ -4,7 +4,7 @@
 # ============================================================================
 # CONTEST
 # ============================================================================
-CONTEST='tqp'  
+CONTEST='txqp'  
 CONTEST_NAME= 'Texas QSO Party' 
 
 # ============================================================================
@@ -30,13 +30,13 @@ MAX_UPLOAD_SIZE=5242880ex
 # ============================================================================
 # DATABASE
 # ============================================================================
-DATABASE_FILE=..\tqp_data\database\tqp.db  
+DATABASE_FILE=..\txqp_data\database\txqp.db  
 
 # ============================================================================
 # DIRECTORIES
 # ============================================================================
-BATCH_INPUT_DIR=..\tqp_data\batch_input  
-FINAL_REPORTS_DIR=..\tqp_data\final_reports   
+BATCH_INPUT_DIR=..\txqp_data\batch_input  
+FINAL_REPORTS_DIR=.\static\pdfs\final_reports   
 REFERENCE_DATA_DIR=.\reference_data
 ALLOWED_LOG_EXTENSIONS={'log','txt','cbr'}
 

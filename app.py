@@ -126,7 +126,7 @@ def api_final_report(year):
         except ImportError:
             FINAL_REPORTS_DIR = 'data/final_reports'
         
-        report_file = os.path.join(FINAL_REPORTS_DIR, f'final_report_{temp_year}.html')
+        report_file = os.path.join(FINAL_REPORTS_DIR, f'final_report_{temp_year}.pdf')
         print(f'**********  report_file: {report_file}')
         
         if not os.path.exists(report_file):
@@ -136,18 +136,18 @@ def api_final_report(year):
             }), 404
         
         # Read HTML file
-        with open(report_file, 'r', encoding='utf-8') as f:
-            html_content = f.read()
+        # with open(report_file, 'r', encoding='utf-8') as f:
+        #     html_content = f.read()
         
         # Extract just the body content (skip html/head tags if present)
-        import re
-        body_match = re.search(r'<body[^>]*>(.*?)</body>', html_content, re.DOTALL | re.IGNORECASE)
-        if body_match:
-            html_content = body_match.group(1)
+        # import re
+        # body_match = re.search(r'<body[^>]*>(.*?)</body>', html_content, re.DOTALL | re.IGNORECASE)
+        # if body_match:
+        #     html_content = body_match.group(1)
         
         return jsonify({
             'success': True,
-            'html': html_content
+            'html': "Final report open in another browser tab"
         })
     
     except Exception as e:
