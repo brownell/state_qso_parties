@@ -210,8 +210,8 @@ class ContestDatabase:
         'dict': ['qsos_by_band', 'qsos_by_mode','mobile_activation_counts', 'worked_counties_mobile', 'mobile_counties_worked']
         }
         self.stats_fields = {
-            'integer': ['total_logs', 'rejected_logs', 'dx_logs', 'us_logs', 'cdn_logs', 'tx_mobile_logs', 'tx_fixed_logs', 'unclassed_logs', 'total_qsos', 'valid_qsos', 'qsos_with_tx', 'qsos_with_us', 
-                        'qsos_with_canada', 'qsos_with_dx', 'duplicate_qsos', 'nils', 'busteds', 'other_invalid_qsos', 'uniques'],
+            'integer': ['total_logs', 'rejected_logs', 'dx_logs', 'us_logs', 'cdn_logs', 'tx_mobile_logs', 'tx_fixed_logs', 'unclassed_logs', 'total_qsos', 'valid_qsos', 'qsos_all_to_tx', 'qsos_tx_to_tx', 'qsos_tx_to_us', 
+                        'qsos_tx_to_canada', 'qsos_tx_to_dx', 'duplicate_qsos', 'nils', 'busteds', 'other_invalid_qsos', 'uniques'],
             'string': ['year'],  # from the result object 
             'list': ['rejected_logs_filenames', 'qsos_by_hour', 'nil_calls', 'busted_calls'],
             'dict': ['qsos_by_band', 'qsos_by_mode', 'mobile_activation_counts', 'worked_counties_mobile'],
@@ -461,7 +461,7 @@ def get_stats_sections(s, year):
         valid_logs = 416
         for r in rows: #Each row is a list of 
             if r[0] != 'C':
-                cat_dict[r[0]] = [CATCONVERSIONS[r[0]], RANKINGS[r[0]], r[1],  f"{int(r[1] / valid_logs * 100)}%"]
+                cat_dict[r[0]] = [CATCONVERSIONS[r[0]], RANKINGS[r[0]], r[1],  f"{round(r[1] / valid_logs * 100)}%"]
 
     rows = []
     
@@ -474,21 +474,21 @@ def get_stats_sections(s, year):
             rows.append([CATCONVERSIONS[k], RANKINGS[k], 0, 0])
         
         if i == 8:  # TX FIXED
-            rows.append(['', 'Number of Logs from TX Fixed Operators', counter, f"{int(counter / valid_logs * 100)}%"])
+            rows.append(['', 'Number of Logs from TX Fixed Operators', counter, f"{round(counter / valid_logs * 100)}%"])
             tx = counter
             counter = 0
         if i == 12: # TX Mobile
             tx += counter
-            rows.append(['', 'Number of Logs from TX Mobile Operators', counter, f"{int(counter / valid_logs * 100)}%"])
-            rows.append(['', 'Number of Logs from All TX Operators', tx, f"{int(counter / valid_logs * 100)}%"])
+            rows.append(['', 'Number of Logs from TX Mobile Operators', counter, f"{round(counter / valid_logs * 100)}%"])
+            rows.append(['', 'Number of Logs from All TX Operators', tx, f"{round(tx / valid_logs * 100)}%"])
             counter = 0
         if i == 16: # NTX
-            rows.append(['', 'Number of Logs from Non-Texas Operators', counter, f"{int(counter / valid_logs * 100)}%"])
+            rows.append(['', 'Number of Logs from Non-Texas Operators', counter, f"{round(counter / valid_logs * 100)}%"])
             counter = 0
 
     sections =  [
         {
-            'section_title': 'Some Statistics from the Log',
+            'section_title': 'Some Statistics from the Logs',
             'tables': [
                 {
                 'title': 'Number of Logs by Category',
@@ -498,10 +498,25 @@ def get_stats_sections(s, year):
             ]
         },
     ]
-    rows = [['CW', s.stats['qsos_by_mode']['CW'], f"{int(s.stats['qsos_by_mode']['CW'] / s.stats['scored_qsos'] * 100)}%"]]
-    rows.append(['SSB', s.stats['qsos_by_mode']['PH'], f"{int(s.stats['qsos_by_mode']['PH'] / s.stats['scored_qsos'] * 100)}%"])
-    rows.append(['RY', s.stats['qsos_by_mode']['RY'], f"{int(s.stats['qsos_by_mode']['RY'] / s.stats['scored_qsos'] * 100)}%"])
-    rows.append(['DG', s.stats['qsos_by_mode']['DG'], f"{int(s.stats['qsos_by_mode']['DG'] / s.stats['scored_qsos'] * 100)}%"])
+    #***
+    all_from_tx =  s.stats['qsos_tx_to_tx'] + s.stats['qsos_tx_to_us'] + s.stats['qsos_tx_to_canada'] + s.stats['qsos_tx_to_dx']
+    rows = [['Texas-to-Texas', s.stats['qsos_tx_to_tx'], f"{round(s.stats['qsos_tx_to_tx'] / all_from_tx * 100)}%"]]
+    rows.append(['Texas-to-US', s.stats['qsos_tx_to_us'], f"{round(s.stats['qsos_tx_to_us'] / all_from_tx * 100)}%"])
+    rows.append(['Texas-to-Canada', s.stats['qsos_tx_to_canada'], f"{round(s.stats['qsos_tx_to_canada'] / all_from_tx * 100)}%"])
+    rows.append(['Texas-to-DX', s.stats['qsos_tx_to_dx'], f"{round(s.stats['qsos_tx_to_dx'] / all_from_tx * 100)}%"])
+    sections[0]['tables'].append(
+            {
+            'title': 'QSOs with TX as Sender<br/>Not as Desitination',
+            'headers': ['QSO Destination', 'QSOs Count', 'Percent of QSOS'],
+            'rows': rows
+            }
+        )
+    
+    #****
+    rows = [['CW', s.stats['qsos_by_mode']['CW'], f"{round(s.stats['qsos_by_mode']['CW'] / s.stats['scored_qsos'] * 100)}%"]]
+    rows.append(['SSB', s.stats['qsos_by_mode']['PH'], f"{round(s.stats['qsos_by_mode']['PH'] / s.stats['scored_qsos'] * 100)}%"])
+    rows.append(['RY', s.stats['qsos_by_mode']['RY'], f"{round(s.stats['qsos_by_mode']['RY'] / s.stats['scored_qsos'] * 100)}%"])
+    rows.append(['DG', s.stats['qsos_by_mode']['DG'], f"{round(s.stats['qsos_by_mode']['DG'] / s.stats['scored_qsos'] * 100)}%"])
     sections[0]['tables'].append(
         {
         'title': 'Number of Logs by Mode',
@@ -512,7 +527,7 @@ def get_stats_sections(s, year):
 
     rows = []
     for k in list(s.stats['qsos_by_band'].keys()):
-        rows.append([k, s.stats['qsos_by_band'][k], f"{int(s.stats['qsos_by_band'][k] / s.stats['scored_qsos'] * 100)}%"])
+        rows.append([k, s.stats['qsos_by_band'][k], f"{round(s.stats['qsos_by_band'][k] / s.stats['scored_qsos'] * 100)}%"])
     sections[0]['tables'].append(
         {
             'title': 'Number of Logs by Band',
@@ -530,7 +545,7 @@ def get_stats_sections(s, year):
         elif i > 11 and i <= 18:
             dt = f"Sunday {(i * 100 + 200)} to {((i + 1) * 100) + 200} UTC"
         else: break
-        rows.append([dt, h, f"{int(h / s.stats['scored_qsos'] * 100)}%"])
+        rows.append([dt, h, f"{round(h / s.stats['scored_qsos'] * 100)}%"])
 
     sections[0]['tables'].append(
             {

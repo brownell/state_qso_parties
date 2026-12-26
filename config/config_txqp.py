@@ -70,12 +70,8 @@ TXM = []
 # ============================================================================
 
 FINAL_REPORT_TXT = """
-<p class=final-intro>Congratulations to all participants in the Texas QSO Party!
-
-The Texas DX Society is proud to present the final results.
-Thank you for your participation and we look forward to seeing you next year!
-73,
-Texas DX Society</p>
+Congratulations to all participants in the Texas QSO Party!<br/><br/>The Texas DX Society is proud to present the final results.<br/>
+Thank you for your participation and we look forward to seeing you next year!<br/><br/>73,<br/>Texas DX Society<br/><br/><br/>In the tables Score is the score including the total bonus points which is the sum of the following two types of bonus points available in the TQP whereas w/o Bonus is the score before applying the bonus points.<br/><br/>Mobile Tracking Bonus (MTB):  For any station, fixed or mobile, a bonus of 500 points is awarded for each group of five different counties that the station has a QSO with a given mobile.<br/><br/>Mobile County Activation Bonus (CAB): Each county from which a mobile makes five or more contacts earns the mobile a bonus of 1000 points. This bonus is only available to mobile operators.<br/><br/>
 """
 STATISTICS_TEXT_FINAL_REPORT = {
     # LOGS
@@ -110,10 +106,11 @@ STATISTICS_TEXT_FINAL_REPORT = {
     # Counts of QSOS BY DESTINATION
     'title_dest': 'QSO Counts From TX to Destination',
     'with_receiver': 'Total Counted With a Receiver',
-    'qsos_with_tx': 'Number With Texas',
-    'qsos_with_us': 'Number With US Non Texas',
-    'qsos_with_canada': 'Number With Canada',
-    'qsos_with_dx': 'Number With Non North America',
+    'qsos_all_to_tx': 'Number With Texas',
+    'qsos_tx_to_tx': 'Number With Texas',
+    'qsos_tx_to_us': 'Number With US Non Texas',
+    'qsos_tx_to_canada': 'Number With Canada',
+    'qsos_tx_to_dx': 'Number With Non North America',
     # QSO ERRORS
     'title_qso_issues': 'QSO Issues',
     'duplicate_qsos': 'Numbre of Duplicate QSOs',
@@ -186,10 +183,11 @@ STATISTICS_TEXT = {
     # Counts of QSOS BY DESTINATION
     'title_dest': 'QSO Counts From TX to Destination',
     'with_receiver': 'Total Counted With a Receiver',
-    'qsos_with_tx': 'Number With Texas',
-    'qsos_with_us': 'Number With US Non Texas',
-    'qsos_with_canada': 'Number With Canada',
-    'qsos_with_dx': 'Number With Non North America',
+    'qsos_all_to_tx': 'Number With Texas',
+    'qsos_tx_to_tx': 'Number With Texas',
+    'qsos_tx_to_us': 'Number With US Non Texas',
+    'qsos_tx_to_canada': 'Number With Canada',
+    'qsos_tx_to_dx': 'Number With Non North America',
     # QSO ERRORS
     'title_qso_issues': 'QSO Issues',
     'duplicate_qsos': 'Numbre of Duplicate QSOs',
@@ -300,11 +298,11 @@ RANK_TABLES = [
         },
         # the 'show' list, if not empty adds columns after the final score column
         #   shows field name and column header 
-        {'title': 'TSL', 'category': 'TX SO LP', 'show': [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]},
-        {'title': 'TSH', 'category': 'TX SO HP', 'show': [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]},
-        {'title': 'TML', 'category': 'TX MO LP', 'show': [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]},
-        {'title': 'TMH', 'category': 'TX', 'show':  [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]},
-        {'title': 'TQS', 'category': 'TX QRP SO', 'show':  [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]},
+        {'title': 'TSL', 'category': 'TX SO LP', 'show': [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs'], ['dg_qsos', 'DG Qs'], ['ry_qsos', 'RY Qs']]},
+        {'title': 'TSH', 'category': 'TX SO HP', 'show': [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs'], ['dg_qsos', 'DG Qs'], ['ry_qsos', 'RY Qs']]},
+        {'title': 'TML', 'category': 'TX MO LP', 'show': [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs'], ['dg_qsos', 'DG Qs'], ['ry_qsos', 'RY Qs']]},
+        {'title': 'TMH', 'category': 'TX MO HP', 'show':  [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs'], ['dg_qsos', 'DG Qs'], ['ry_qsos', 'RY Qs']]},
+        {'title': 'TQS', 'category': 'TX QRP SO', 'show':  [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs'], ['dg_qsos', 'DG Qs'], ['ry_qsos', 'RY Qs']]},
         {'title': 'TCSL', 'category': 'TX CWO SO LP', 'show': [['cw_qsos', 'CW Qs']]},
         {'title': 'TCSH', 'category': 'TX CWO SO HP', 'show': [['cw_qsos', 'CW Qs']]},
         {'title': 'TPSL', 'category': 'TX PHO SO LP', 'show': [['ph_qsos', 'PH Qs']]},
@@ -326,10 +324,10 @@ RANK_TABLES = [
                 ['mtb_mobile_points', 'MTB Pts']
             ],
         },
-        {'title': 'TMS', 'category': 'TXM SO', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]},
-        {'title': 'TMM', 'category': 'TXM MO', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]},
-        {'title': 'TMSC', 'category': 'TXM SO CWO', 'show': [['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]},
-        {'title': 'TMSP', 'category': 'TXM SO PHO', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]}
+        {'title': 'TMS', 'category': 'TXM SO', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs'], ['dg_qsos', 'DG Qs'], ['ry_qsos', 'RY Qs']]},
+        {'title': 'TMM', 'category': 'TXM MO', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs'], ['dg_qsos', 'DG Qs'], ['ry_qsos', 'RY Qs']]},
+        {'title': 'TMSC', 'category': 'TXM SO CWO', 'show': [['cw_qsos', 'CW Qs']]},
+        {'title': 'TMSP', 'category': 'TXM SO PHO', 'show':[['ph_qsos', 'PH Qs']]}
     ],
     ###############
     # SECTION   3 #
@@ -346,8 +344,8 @@ RANK_TABLES = [
                 ['mtb_mobile_points', 'MTB Pts']
             ],
         },
-        {'title': 'NS', 'category': 'NTX SO', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]},
-        {'title': 'NSQ', 'category': 'NTX SO QRP', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]},
+        {'title': 'NS', 'category': 'NTX SO', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs'], ['dg_qsos', 'DG Qs'], ['ry_qsos', 'RY Qs']]},
+        {'title': 'NSQ', 'category': 'NTX SO QRP', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs'], ['dg_qsos', 'DG Qs'], ['ry_qsos', 'RY Qs']]},
         {'title': 'NSC', 'category': 'NTX SO CWO', 'show':[['cw_qsos', 'CW Qs']]},
         {'title': 'NSP', 'category': 'NTX SO PHO', 'show':[['ph_qsos', 'PH Qs']]},
     ],
@@ -385,6 +383,6 @@ RANK_TABLES = [
                 ['mtb_mobile_points', 'MTB Pts']
             ],
         },
-        {'title': 'C', 'category': 'CHK', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs']]}
+        {'title': 'C', 'category': 'CHK', 'show':[['cw_qsos', 'CW Qs'], ['ph_qsos', 'PH Qs'], ['dg_qsos', 'DG Qs'], ['ry_qsos', 'RY Qs']]}
     ]
 ]
