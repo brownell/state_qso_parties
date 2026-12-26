@@ -173,7 +173,7 @@ def qso_nil(s, qso, result):
     result['nil_calls'].append([qso.de_call, qso.dx_call])
     s.stats['nils'] += 1
     s.stats['nil_calls'].append([qso.de_call, qso.dx_call])
-    writefile(s, result, qso, "Not In Log: no match found in dx_call's log", ['nils'])
+    writefile(s, result, qso, "Not In Log: no match in dx_call's log", ['nils', 'errors'])
 
 def capture_mobile(s, result, dx_result, qso, match):
     '''mobile_activation counts = {'county': # activations}
