@@ -82,7 +82,7 @@ def categorize_log(s, result, qso):
         return True
     else:
         qso.valid = False  # so it will not be used in scoring
-        writefile(s, result, qso, 'Invalid QSO: bad de exchange', ['errors', 'other_invalid_qsos'])
+        writefile(s, result, qso, 'INVALID QSO: bad de exchange', ['errors', 'other_invalid_qsos'])
         result['other_invalid_qsos'] += 1
         s.stats['other_invalid_qsos'] += 1
         s.stats['invalidated_qsos'] += 1
@@ -125,7 +125,7 @@ def record_recipient_location(s, qso, result, record_stats = False):
             result['states_worked'].add(qso.dx_exch[1])
     else:
         qso.valid = False  # so it will not be used in scoring
-        writefile(s, result, qso, 'Invalid QSO: bad dx exchange', ['errors', 'other_invalid_qsos'])
+        writefile(s, result, qso, 'INVALID QSO: bad dx exchange', ['errors', 'other_invalid_qsos'])
         result['other_invalid_qsos'] += 1
         s.stats['other_invalid_qsos'] += 1
         s.stats['invalidated_qsos'] += 1

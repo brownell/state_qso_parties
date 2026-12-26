@@ -164,7 +164,7 @@ def qso_busted(s, qso, result):
     result['busted_calls'].append([qso.de_call, qso.dx_call])
     s.stats['busteds'] += 1
     s.stats['busted_calls'].append([qso.de_call, qso.dx_call])
-    writefile(s, result, qso, "Busted: error in sender log in fuzzy match", ['busteds', 'errors'])
+    writefile(s, result, qso, "BUSTED: error in sender log when matching", ['busteds', 'errors'])
 
 def qso_nil(s, qso, result):
     qso.valid = False
@@ -173,7 +173,7 @@ def qso_nil(s, qso, result):
     result['nil_calls'].append([qso.de_call, qso.dx_call])
     s.stats['nils'] += 1
     s.stats['nil_calls'].append([qso.de_call, qso.dx_call])
-    writefile(s, result, qso, "Not In Log: no match in dx_call's log", ['nils', 'errors'])
+    writefile(s, result, qso, "NIL: no match in dx_call's log", ['nils', 'errors'])
 
 def capture_mobile(s, result, dx_result, qso, match):
     '''mobile_activation counts = {'county': # activations}

@@ -46,7 +46,7 @@ def cross_check(s):
                 if qso.valid:
                     result['valid_qsos'] -= 1
                     s.stats['duplicate_qsos'] += 1
-                    temp = f"Duplicate of QSO on {dup['qso_times'][index].strftime("%dth at %H%M")}: "
+                    temp = f"DUP of QSO at {dup['qso_times'][index].strftime("%dth at %H%M")}: "
                     writefile(s, result, qso, temp, ['errors'])
                     qso.valid = False
                     s.stats['invalidated_qsos'] += 1

@@ -72,7 +72,7 @@ def score_a_qso(s, r, q, dup):
         if q.mo.upper() == 'FM':
             q.mo = 'PH'
         if q.mo.upper() not in list(s.mode_points.keys()):
-            temp = f"BAD mode {q.mo}"
+            temp = f"BAD MODE {q.mo}"
             writefile(s, r, q, temp, ['errors'])
             q.valid = False
             s.stats['invalidated_qsos'] += 1
@@ -80,7 +80,7 @@ def score_a_qso(s, r, q, dup):
 
         # add 1 to qso type (CW, PH, etc)
         if q.mo.upper() not in list(s.stats['qsos_by_mode'].keys()):
-            temp = f"Bad mode in qso: "
+            temp = f"BAD MODE in qso: "
             writefile(s, r, q, temp, ['errors'])
             q.valid = False
             s.stats['invalidated_qsos'] += 1
@@ -136,7 +136,7 @@ def score_a_qso(s, r, q, dup):
             s.stats['invalidated_qsos'] += 1
             r['valid_qsos'] -= 1
             r['other_invalid_qsos'] += 1
-            temp = f"BAD frequency {q.freq}"
+            temp = f"BAD FREQUENCY {q.freq}"
             writefile(s, r, q, temp, ['errors'])
         
     return
