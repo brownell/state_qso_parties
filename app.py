@@ -127,7 +127,6 @@ def api_final_report(year):
             FINAL_REPORTS_DIR = 'data/final_reports'
         
         report_file = os.path.join(FINAL_REPORTS_DIR, f'final_report_{temp_year}.pdf')
-        print(f'**********  report_file: {report_file}')
         
         if not os.path.exists(report_file):
             return jsonify({
