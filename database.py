@@ -519,7 +519,7 @@ def get_stats_sections(s, year):
     rows.append(['DG', s.stats['qsos_by_mode']['DG'], f"{round(s.stats['qsos_by_mode']['DG'] / s.stats['scored_qsos'] * 100)}%"])
     sections[0]['tables'].append(
         {
-        'title': 'Number of Logs by Mode',
+        'title': 'Number of QSOs by Mode',
         'headers': ['Mode', 'QSOs Count', 'Percent of QSOS'],
         'rows': rows
         }
@@ -530,7 +530,7 @@ def get_stats_sections(s, year):
         rows.append([k, s.stats['qsos_by_band'][k], f"{round(s.stats['qsos_by_band'][k] / s.stats['scored_qsos'] * 100)}%"])
     sections[0]['tables'].append(
         {
-            'title': 'Number of Logs by Band',
+            'title': 'Number of QSOs by Band',
             'headers': ['Band', f"QSOs\nCount", 'Percent of QSOS'],
             'rows': rows
         }
@@ -549,7 +549,7 @@ def get_stats_sections(s, year):
 
     sections[0]['tables'].append(
             {
-            'title': 'Number of Logs by Hour',
+            'title': 'Number of QSOs by Hour',
             'headers': ['Hour', 'QSOs Count', 'Percent QSOs'],
             'rows': rows
             }

@@ -196,11 +196,12 @@ def generate_final_report_pdf(s, year: str):
         4: [0.7*inch, 4 * inch, inch, inch],
         3: [inch, inch, 1.1 * inch],
 
-        'Number of Logs by Hour': [3.5 * inch, inch, 1.1 * inch],
+        'Number of QSOs by Hour': [3.5 * inch, inch, 1.1 * inch],
         'Number of Logs by Category': [1.5*inch, 5.0 * inch, 0.8 * inch, 0.8*inch],
         'QSOs with TX as Sender<br/>Not as Desitination': [2.3 * inch, inch, 1.1 * inch],
     }
 
+    # get the sections for each category
     for section_config in RANK_TABLES:
         section = get_section(year, section_config)
         _add_section(section, True, all_col_widths)
