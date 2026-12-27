@@ -251,10 +251,13 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         if (result.nils) {html += `<dt>Not In Log (NIL) QSOs:</dt><dd>${result.nils}</dd>`
         }
-        html += `<dt>Busted QSOs:</dt><dd>${result.busteds}</dd>`
+        if (result.busteds) {html += `<dt>Busted QSOs:</dt><dd>${result.busteds}</dd>`
+        }
         if (result.dup_qsos) {html += `<dt>Duplicate QSOs:</dt><dd>${result.dup_qsos}</dd>`
         }
         if (result.invalid_exchange_qso) {html += `<dt>QSOs with Invalid Exchange):</dt><dd>${result.invalid_exchange_qso}</dd>`
+        }
+        if (result.nils) {html += `<dt>Not In Log (NIL):</dt><dd>${result.nils}</dd>`
         }
         if (result.other_invalid_qsos) {html += `<dt>Other Invalid QSOs:</dt><dd>${result.other_invalid_qsos}</dd>`
         }
