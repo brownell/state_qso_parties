@@ -33,23 +33,7 @@ def format_set_as_list(s):
         return []
     return sorted(list(s))
 
-
 @app.route('/')
-def home():
-    """Render the home page"""
-    return redirect(url_for('results'))
-
-@app.route('/abbreviations')
-def abbreviations():
-    """Render the LA county abbreviations page (placeholder)"""
-    return render_template('abbreviations.html')
-
-@app.route('/activate')
-def activate():
-    """Render the county activation page (placeholder)"""
-    return render_template('activate.html')
-
-@app.route('/results')
 def results():
     """Render the results lookup page"""
     # Get available years from query params or config
@@ -62,6 +46,15 @@ def results():
         CONTEST_YEARS = ['2026']
     return render_template('results_lookup.html', available_years=years.split(',') if years else CONTEST_YEARS)
 
+@app.route('/abbreviations')
+def abbreviations():
+    """Render the LA county abbreviations page (placeholder)"""
+    return render_template('abbreviations.html')
+
+@app.route('/activate')
+def activate():
+    """Render the county activation page (placeholder)"""
+    return render_template('activate.html')
 
 @app.route('/api/individual_results', methods=['POST'])
 def api_individual_results():
