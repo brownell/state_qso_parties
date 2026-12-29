@@ -40,8 +40,7 @@ output_path = Path(FINAL_REPORTS_DIR)
 output_path.mkdir(parents=True, exist_ok=True)
 img_path = Path('static/images')
 # Define output file path
-when = datetime.now().strftime('%m-%d-%H-%M')
-output_file = (output_path / f"final_report_{CONTEST_YEAR}_{when}.pdf")
+output_file = (output_path / f"final_report_{CONTEST_YEAR}.pdf")
 
 # make these "global" since they are being used in two different functions
 c = canvas.Canvas("final_report.pdf")
@@ -184,7 +183,8 @@ def generate_final_report_pdf(s, year: str):
     Args:
         year: Contest year
     """
-    print(f"\nTexas QSO Party - Generate Final Report PDF ({year} {when}))")
+
+    print(f"\nTexas QSO Party - Generated Final Report PDF ({year} - {datetime.now().strftime('%m/%d %H:%M')}))")
  
     _set_up_pdf_document(year)
 
