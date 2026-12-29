@@ -22,7 +22,7 @@ from read_prepare import read_prepare
 from cross_check import cross_check
 from utilities import fix_stats
 from score_qsos import score_all_qsos
-from database import save_stats, store_rankings
+from database import save_stats, store_rankings, vacuum_db
 from share import SHARED
 from config.config import DATABASE_FILE, REPORTS_ONLY, DEBUG
 
@@ -91,6 +91,13 @@ def main(context, contest_year):
             
     generate_final_report_pdf(context, contest_year)
     print(f"Finished Generating Final Report PDF for contest year {contest_year}")
+
+    # VACUUM the database so it can be ftp's to fly.io
+    result = vacuum_db(context)
+    if result:
+        print(f"\nDatabase vacuumed successfully into upload.db")
+    else:
+        print(f"\n********** ERROR:\nFAILED to vacuum Database successfully into upload.db\n***********************")
     
 if __name__ == "__main__":
     import os, sys

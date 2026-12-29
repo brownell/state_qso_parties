@@ -2,7 +2,7 @@
 State QSO Party - Configuration
 Application logic and contest rules (NOT secrets/credentials)
 
-This file must be copied to config.py to do a run as TQP
+This file must be copied to config.py to do a run as txqp
 
 NOTE: set up for Windows dev and deployment
 """
@@ -59,7 +59,8 @@ QRZ_PASSWORD=os.environ.get('QRZ_PASSWORD')
 # ============================================================================
 BATCH_INPUT_DIR = os.environ.get('BATCH_INPUT_DIR', '/data/batch_input')
 DATABASE_FILE = os.environ.get('DATABASE_FILE', '/data/txqp.db')
-FINAL_REPORTS_DIR = os.environ.get('FINAL_REPORTS_DIR', '/data/final_reports')
+UPLOAD_DB_FILE = os.environ.get('UPLOAD_DB_FILE', '../txqp_data/database/upload.db')
+FINAL_REPORTS_DIR = os.environ.get('FINAL_REPORTS_DIR', '/app/static/pdfs/final_report_2026.pdf')
 
 # ============================================================================
 # CONTEST CONFIGURATION
