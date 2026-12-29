@@ -22,11 +22,13 @@ from pathlib import Path
 from typing import Dict, List, Optional
 from datetime import datetime, timezone
 from share import SHARED as s
-from config.config import DATABASE_FILE, DB_DROP,  CONVERT, DEBUG, REPORTS_ONLY
+from config.config import DATABASE_FILE, UPLOAD_DB_FILE, DB_DROP,  CONVERT, DEBUG, REPORTS_ONLY, WHICH_APP
 from config.config_txqp import RANKINGS, CATCONVERSIONS
 from reportlab.lib.units import inch
 
 def create_tables():
+    if WHICH_APP != "Batch":
+        return
     """Create database tables if they don't exist"""
     with sqlite3.connect(DATABASE_FILE) as conn:
         cursor = conn.cursor()
@@ -226,6 +228,8 @@ class ContestDatabase:
         Convert lists to JSONF
         Converts sets to JSON lists, handles complex types.
         """
+        if WHICH_APP != "Batch":
+            return
         db_result = {}
         cab = result.get('cab', None)
         try:
@@ -313,6 +317,8 @@ class ContestDatabase:
         return display_result
     
     def save_result(self, s, contest_year: str, result: Dict) -> bool:
+        if WHICH_APP != "Batch":
+            return
         """
         Save or update a contest result.
         If a record exists for (year, callsign), it will be replaced.
@@ -390,6 +396,8 @@ class ContestDatabase:
         return None
 
     def save_stats(self, s, year, stats):
+        if WHICH_APP != "Batch":
+            return
         db_result = self._serialize_result(stats, self.field_types, self.stats_fields)
 
         json_stats = json.dumps(db_result)
@@ -438,11 +446,28 @@ class ContestDatabase:
         return None
 
 db = ContestDatabase(Path(DATABASE_FILE))
-create_tables()
+
+if WHICH_APP == "Batch":
+    create_tables()
 
 # Convenience functions
 
+def vacuum_db(s):
+    if WHICH_APP != "Batch":
+        return
+    db_path = Path(DATABASE_FILE)
+    upload_path = Path(UPLOAD_DB_FILE)
+    src = sqlite3.connect(db_path)
+    src.cursor().execute(f"PRAGMA wal_checkpoint(TRUNCATE)")
+    dst = sqlite3.connect(upload_path)
+    src.backup(dst)
+    dst.close()
+    src.close()
+    return True
+
 def get_stats_sections(s, year):
+    if WHICH_APP != "Batch":
+        return
     db_path = Path(DATABASE_FILE)
     if REPORTS_ONLY:
         temp = get_stats(s, year)
@@ -559,6 +584,8 @@ def get_stats_sections(s, year):
 
     return sections
 def get_clubs_section(s, year):
+    if WHICH_APP != "Batch":
+        return
     db_path = Path(DATABASE_FILE)
     with sqlite3.connect(db_path, timeout=20.0) as conn:
         sql = '''SELECT
@@ -627,6 +654,8 @@ def get_clubs_section(s, year):
     return sections
 
 def save_result(s, result: Dict, contest_year: str, db_path: str = DATABASE_FILE) -> bool:
+    if WHICH_APP != "Batch":
+        return
     """
     Save a result to the database.
     
@@ -659,6 +688,8 @@ def get_result(s, year: str, callsign: str, db_path: str = DATABASE_FILE) -> Opt
     return db.get_result(s, year, callsign)
 
 def save_stats(s, contest_year: str, result: Dict, db_path: str = DATABASE_FILE) -> bool:
+    if WHICH_APP != "Batch":
+        return
     """
     Save a result to the database.
     
@@ -690,6 +721,8 @@ def get_stats(s, year: str, db_path: str = DATABASE_FILE) -> Dict:
     return db.get_stats(s, year)
 
 def store_rankings(year):
+    if WHICH_APP != "Batch":
+        return
     """
     Store rankings for all results in a year.
     
@@ -723,6 +756,8 @@ def store_rankings(year):
                 print(f"***** EXCEPTION saving result: {e}")
                 return False
 def get_cat_qso_counts(year, cat):
+    if WHICH_APP != "Batch":
+        return
     """
     Get counts of QSOs by category for a given year.
     
@@ -749,12 +784,6 @@ def get_cat_qso_counts(year, cat):
         result[col] = rows[i] if rows[i] is not None else 0
     return result
 
-
-
-
-stats_fields = {
-    ""
-}
 
 
 if __name__ == "__main__":

@@ -37,6 +37,7 @@ if not SECRET_KEY:
 FLASK_ENV = os.environ.get('FLASK_ENV', 'production')
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
 
+WHICH_APP = os.environ.get('WHICH_APP', 'Web')
 # ============================================================================
 # REFERENCE DATA FILES
 # Reference data (from repo, in /app/)
@@ -58,6 +59,8 @@ QRZ_PASSWORD=os.environ.get('QRZ_PASSWORD')
 # User data (on volume, in /data/)
 # ============================================================================
 BATCH_INPUT_DIR = os.environ.get('BATCH_INPUT_DIR', '/data/batch_input')
+DATABASE_FILE = os.environ.get('DATABASE_FILE', '/database/txqp.db')
+UPLOAD_DB_FILE = os.environ.get('UPLOAD_DB_FILE', '../txqp_data/database/upload.db')
 DATABASE_FILE = os.environ.get('DATABASE_FILE', '/data/txqp.db')
 FINAL_REPORTS_DIR = os.environ.get('FINAL_REPORTS_DIR', '/app/static/pdfs/final_report_2026.pdf')
 
