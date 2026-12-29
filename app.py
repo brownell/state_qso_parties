@@ -34,7 +34,7 @@ def format_set_as_list(s):
     return sorted(list(s))
 
 @app.route('/')
-def results():
+def home():
     """Render the results lookup page"""
     # Get available years from query params or config
     years = request.args.get('years', None)
@@ -45,6 +45,10 @@ def results():
         # Fallback if CONTEST_YEARS not defined
         CONTEST_YEARS = ['2026']
     return render_template('results_lookup.html', available_years=years.split(',') if years else CONTEST_YEARS)
+
+@app.route('/results')
+def results():
+    return redirect(url_for('home'))
 
 @app.route('/abbreviations')
 def abbreviations():
