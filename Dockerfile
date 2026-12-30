@@ -7,7 +7,7 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     FLASK_APP=app.py \
-    DATABASE_FILE=/data/txqp.db \
+    DATABASE_FILE=/app/database/txqp.db \
     TEMP_DIR=/app/temp
 
 COPY . .

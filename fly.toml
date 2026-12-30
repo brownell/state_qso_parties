@@ -15,7 +15,7 @@ primary_region = 'dfw'
   processes = ['app']
 
 [mounts]
-  source = "./txqp_data"
+  source = "txqp_data"
   destination = "/data"
 
 [[vm]]
